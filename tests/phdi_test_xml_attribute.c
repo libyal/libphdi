@@ -37,14 +37,412 @@
 
 #if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
 
+/* Tests the libphdi_xml_attribute_initialize function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_xml_attribute_initialize(
+     void )
+{
+	libcerror_error_t *error           = NULL;
+	libphdi_xml_attribute_t *attribute = NULL;
+	int result                         = 0;
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+	int number_of_malloc_fail_tests    = 3;
+	int number_of_memcpy_fail_tests    = 2;
+	int number_of_memset_fail_tests    = 1;
+	int test_number                    = 0;
+#endif
+
+	/* Test regular cases
+	 */
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          (uint8_t *) "name",
+	          4,
+	          (uint8_t *) "value",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "attribute",
+	 attribute );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_xml_attribute_free(
+	          &attribute,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "attribute",
+	 attribute );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_xml_attribute_initialize(
+	          NULL,
+	          (uint8_t *) "name",
+	          4,
+	          (uint8_t *) "value",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	attribute = (libphdi_xml_attribute_t *) 0x12345678UL;
+
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          (uint8_t *) "name",
+	          4,
+	          (uint8_t *) "value",
+	          5,
+	          &error );
+
+	attribute = NULL;
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          NULL,
+	          4,
+	          (uint8_t *) "value",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          (uint8_t *) "name",
+	          0,
+	          (uint8_t *) "value",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          (uint8_t *) "name",
+	          (size_t) SSIZE_MAX + 1,
+	          (uint8_t *) "value",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          (uint8_t *) "name",
+	          4,
+	          NULL,
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          (uint8_t *) "name",
+	          4,
+	          (uint8_t *) "value",
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_xml_attribute_initialize(
+	          &attribute,
+	          (uint8_t *) "name",
+	          4,
+	          (uint8_t *) "value",
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libphdi_xml_attribute_initialize with malloc failing
+		 */
+		phdi_test_malloc_attempts_before_fail = test_number;
+
+		result = libphdi_xml_attribute_initialize(
+		          &attribute,
+		          (uint8_t *) "name",
+		          4,
+		          (uint8_t *) "value",
+		          5,
+		          &error );
+
+		if( phdi_test_malloc_attempts_before_fail != -1 )
+		{
+			phdi_test_malloc_attempts_before_fail = -1;
+
+			if( attribute != NULL )
+			{
+				libphdi_xml_attribute_free(
+				 &attribute,
+				 NULL );
+			}
+		}
+		else
+		{
+			PHDI_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			PHDI_TEST_ASSERT_IS_NULL(
+			 "attribute",
+			 attribute );
+
+			PHDI_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	for( test_number = 0;
+	     test_number < number_of_memset_fail_tests;
+	     test_number++ )
+	{
+		/* Test libphdi_xml_attribute_initialize with memset failing
+		 */
+		phdi_test_memset_attempts_before_fail = test_number;
+
+		result = libphdi_xml_attribute_initialize(
+		          &attribute,
+		          (uint8_t *) "name",
+		          4,
+		          (uint8_t *) "value",
+		          5,
+		          &error );
+
+		if( phdi_test_memset_attempts_before_fail != -1 )
+		{
+			phdi_test_memset_attempts_before_fail = -1;
+
+			if( attribute != NULL )
+			{
+				libphdi_xml_attribute_free(
+				 &attribute,
+				 NULL );
+			}
+		}
+		else
+		{
+			PHDI_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			PHDI_TEST_ASSERT_IS_NULL(
+			 "attribute",
+			 attribute );
+
+			PHDI_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	for( test_number = 0;
+	     test_number < number_of_memcpy_fail_tests;
+	     test_number++ )
+	{
+		/* Test libphdi_xml_attribute_initialize with memcpy failing
+		 */
+		phdi_test_memcpy_attempts_before_fail = test_number;
+
+		result = libphdi_xml_attribute_initialize(
+		          &attribute,
+		          (uint8_t *) "name",
+		          4,
+		          (uint8_t *) "value",
+		          5,
+		          &error );
+
+		if( phdi_test_memcpy_attempts_before_fail != -1 )
+		{
+			phdi_test_memcpy_attempts_before_fail = -1;
+
+			if( attribute != NULL )
+			{
+				libphdi_xml_attribute_free(
+				 &attribute,
+				 NULL );
+			}
+		}
+		else
+		{
+			PHDI_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			PHDI_TEST_ASSERT_IS_NULL(
+			 "attribute",
+			 attribute );
+
+			PHDI_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( attribute != NULL )
+	{
+		libphdi_xml_attribute_free(
+		 &attribute,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* Tests the libphdi_xml_attribute_free function
  * Returns 1 if successful or 0 if not
  */
 int phdi_test_xml_attribute_free(
      void )
 {
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error           = NULL;
+	libphdi_xml_attribute_t *attribute = NULL;
+	int result                         = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_xml_attribute_free(
+	          &attribute,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	/* Test error cases
 	 */
@@ -94,7 +492,9 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
 
-	/* TODO: add tests for libphdi_xml_attribute_initialize */
+	PHDI_TEST_RUN(
+	 "libphdi_xml_attribute_initialize",
+	 phdi_test_xml_attribute_initialize );
 
 	PHDI_TEST_RUN(
 	 "libphdi_xml_attribute_free",
@@ -105,10 +505,7 @@ int main(
 	return( EXIT_SUCCESS );
 
 #if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
-
 on_error:
 	return( EXIT_FAILURE );
-
-#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
+#endif
 }
-

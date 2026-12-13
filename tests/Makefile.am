@@ -16,6 +16,7 @@ AM_CPPFLAGS = \
 	@LIBBFIO_CPPFLAGS@ \
 	@LIBFCACHE_CPPFLAGS@ \
 	@LIBFDATA_CPPFLAGS@ \
+	@LIBFGUID_CPPFLAGS@ \
 	@PTHREAD_CPPFLAGS@ \
 	@LIBPHDI_DLL_IMPORT@
 
@@ -38,10 +39,10 @@ check_PROGRAMS = \
 	phdi_test_block_descriptor \
 	phdi_test_block_tree \
 	phdi_test_block_tree_node \
-	phdi_test_error \
 	phdi_test_data_files \
 	phdi_test_disk_descriptor_xml_file \
 	phdi_test_disk_parameters \
+	phdi_test_error \
 	phdi_test_extent_descriptor \
 	phdi_test_extent_table \
 	phdi_test_extent_values \
@@ -50,11 +51,13 @@ check_PROGRAMS = \
 	phdi_test_image_values \
 	phdi_test_io_handle \
 	phdi_test_notify \
+	phdi_test_snapshot \
 	phdi_test_snapshot_values \
 	phdi_test_sparse_image_header \
 	phdi_test_storage_image \
 	phdi_test_support \
 	phdi_test_system_string \
+	phdi_test_uuid_string \
 	phdi_test_xml_attribute \
 	phdi_test_xml_tag
 
@@ -166,6 +169,9 @@ phdi_test_extent_descriptor_LDADD = \
 
 phdi_test_extent_table_SOURCES = \
 	phdi_test_extent_table.c \
+	phdi_test_functions.c phdi_test_functions.h \
+	phdi_test_libbfio.h \
+	phdi_test_libcdata.h \
 	phdi_test_libcerror.h \
 	phdi_test_libcpath.h \
 	phdi_test_libphdi.h \
@@ -174,11 +180,20 @@ phdi_test_extent_table_SOURCES = \
 	phdi_test_unused.h
 
 phdi_test_extent_table_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libphdi/libphdi.la \
 	@LIBCERROR_LIBADD@
 
 phdi_test_extent_values_SOURCES = \
 	phdi_test_extent_values.c \
+	phdi_test_libcdata.h \
 	phdi_test_libcerror.h \
 	phdi_test_libphdi.h \
 	phdi_test_macros.h \
@@ -186,6 +201,7 @@ phdi_test_extent_values_SOURCES = \
 	phdi_test_unused.h
 
 phdi_test_extent_values_LDADD = \
+	@LIBCDATA_LIBADD@ \
 	../libphdi/libphdi.la \
 	@LIBCERROR_LIBADD@
 
@@ -264,6 +280,18 @@ phdi_test_notify_LDADD = \
 	../libphdi/libphdi.la \
 	@LIBCERROR_LIBADD@
 
+phdi_test_snapshot_SOURCES = \
+	phdi_test_libcerror.h \
+	phdi_test_libphdi.h \
+	phdi_test_macros.h \
+	phdi_test_memory.c phdi_test_memory.h \
+	phdi_test_snapshot.c \
+	phdi_test_unused.h
+
+phdi_test_snapshot_LDADD = \
+	../libphdi/libphdi.la \
+	@LIBCERROR_LIBADD@
+
 phdi_test_snapshot_values_SOURCES = \
 	phdi_test_libcerror.h \
 	phdi_test_libphdi.h \
@@ -277,6 +305,8 @@ phdi_test_snapshot_values_LDADD = \
 	@LIBCERROR_LIBADD@
 
 phdi_test_sparse_image_header_SOURCES = \
+	phdi_test_functions.c phdi_test_functions.h \
+	phdi_test_libbfio.h \
 	phdi_test_libcerror.h \
 	phdi_test_libphdi.h \
 	phdi_test_macros.h \
@@ -285,10 +315,20 @@ phdi_test_sparse_image_header_SOURCES = \
 	phdi_test_unused.h
 
 phdi_test_sparse_image_header_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libphdi/libphdi.la \
 	@LIBCERROR_LIBADD@
 
 phdi_test_storage_image_SOURCES = \
+	phdi_test_functions.c phdi_test_functions.h \
+	phdi_test_libbfio.h \
 	phdi_test_libcerror.h \
 	phdi_test_libphdi.h \
 	phdi_test_macros.h \
@@ -297,6 +337,14 @@ phdi_test_storage_image_SOURCES = \
 	phdi_test_unused.h
 
 phdi_test_storage_image_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libphdi/libphdi.la \
 	@LIBCERROR_LIBADD@
 
@@ -334,6 +382,20 @@ phdi_test_system_string_SOURCES = \
 	phdi_test_unused.h
 
 phdi_test_system_string_LDADD = \
+	../libphdi/libphdi.la \
+	@LIBCERROR_LIBADD@
+
+phdi_test_uuid_string_SOURCES = \
+	phdi_test_libcerror.h \
+	phdi_test_libfguid.h \
+	phdi_test_libphdi.h \
+	phdi_test_macros.h \
+	phdi_test_memory.c phdi_test_memory.h \
+	phdi_test_unused.h \
+	phdi_test_uuid_string.c
+
+phdi_test_uuid_string_LDADD = \
+	@LIBFGUID_LIBADD@ \
 	../libphdi/libphdi.la \
 	@LIBCERROR_LIBADD@
 

@@ -25,10 +25,10 @@
 
 #include "libphdi_extent_descriptor.h"
 #include "libphdi_extent_values.h"
-#include "libphdi_libcerror.h"
-#include "libphdi_libcthreads.h"
 #include "libphdi_image_descriptor.h"
 #include "libphdi_image_values.h"
+#include "libphdi_libcerror.h"
+#include "libphdi_libcthreads.h"
 #include "libphdi_types.h"
 
 /* Creates an extent descriptor

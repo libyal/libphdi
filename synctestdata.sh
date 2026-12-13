@@ -14,7 +14,7 @@ do
 
 	URL="https://raw.githubusercontent.com/log2timeline/dfvfs/refs/heads/main/test_data/hfsplus.hdd/${URL_TEST_FILE}"
 
-	curl -L -o "${TESTS_INPUT_DIRECTORY}/${TEST_SET}/hfsplus.hdd/${TEST_FILE}" ${URL}
+	curl -L -o "${TESTS_INPUT_DIRECTORY}/${TEST_SET}/hfsplus.hdd/${TEST_FILE}" "${URL}"
 done
 
 mkdir -p "${TESTS_INPUT_DIRECTORY}/.libphdi/${TEST_SET}"

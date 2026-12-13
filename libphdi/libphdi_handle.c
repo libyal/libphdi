@@ -22,8 +22,8 @@
 #include <common.h>
 #include <memory.h>
 #include <narrow_string.h>
-#include <types.h>
 #include <system_string.h>
+#include <types.h>
 #include <wide_string.h>
 
 #include "libphdi_block_descriptor.h"
@@ -35,10 +35,10 @@
 #include "libphdi_extent_descriptor.h"
 #include "libphdi_extent_table.h"
 #include "libphdi_extent_values.h"
+#include "libphdi_handle.h"
 #include "libphdi_i18n.h"
 #include "libphdi_image_values.h"
 #include "libphdi_io_handle.h"
-#include "libphdi_handle.h"
 #include "libphdi_libbfio.h"
 #include "libphdi_libcdata.h"
 #include "libphdi_libcdirectory.h"
@@ -1186,7 +1186,7 @@ on_error:
 	{
 		libbfio_handle_close(
 		 file_io_handle,
-		 error );
+		 NULL );
 	}
 	return( -1 );
 }
@@ -1373,18 +1373,18 @@ int libphdi_handle_open_extent_data_files(
 		 */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libphdi_handle_open_extent_data_file_wide(
-			  internal_handle,
-			  file_io_pool,
-			  image_values->file_io_pool_entry,
-			  extent_data_file_location,
-			  error );
+		          internal_handle,
+		          file_io_pool,
+		          image_values->file_io_pool_entry,
+		          extent_data_file_location,
+		          error );
 #else
 		result = libphdi_handle_open_extent_data_file(
-			  internal_handle,
-			  file_io_pool,
-			  image_values->file_io_pool_entry,
-			  extent_data_file_location,
-			  error );
+		          internal_handle,
+		          file_io_pool,
+		          image_values->file_io_pool_entry,
+		          extent_data_file_location,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1551,14 +1551,14 @@ int libphdi_handle_open_extent_data_files_file_io_pool(
 	     file_io_pool,
 	     error ) != 1 )
 	{
-                libcerror_error_set(
-                 error,
-                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-                 "%s: unable to read extent data files.",
-                 function );
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+		 "%s: unable to read extent data files.",
+		 function );
 
-                result = -1;
+		result = -1;
 	}
 	else
 	{
@@ -1918,7 +1918,8 @@ int libphdi_handle_close(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( internal_handle->file_io_handle_opened_in_library != 0 )
 	{
 		if( libbfio_handle_close(
@@ -2694,7 +2695,7 @@ int libphdi_internal_handle_open_read_extent_data_files(
 		}
 		if( snapshot_index == 0 )
 		{
-		     internal_handle->current_snapshot_values = snapshot_values;
+			internal_handle->current_snapshot_values = snapshot_values;
 		}
 		if( internal_handle->io_handle->abort == 1 )
 		{
@@ -2872,7 +2873,8 @@ ssize_t libphdi_internal_handle_read_block_from_file_io_pool(
 			 block_descriptor->file_offset + block_offset,
 			 block_descriptor->file_offset + block_offset );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		read_count = libbfio_pool_read_buffer_at_offset(
 		              file_io_pool,
 		              block_descriptor->file_io_pool_entry,
@@ -2899,13 +2901,13 @@ ssize_t libphdi_internal_handle_read_block_from_file_io_pool(
 	else if( snapshot_values->parent_snapshot_values != NULL )
 	{
 		read_count = libphdi_internal_handle_read_block_from_file_io_pool(
-			      snapshot_values->parent_snapshot_values,
+		              snapshot_values->parent_snapshot_values,
 		              file_io_pool,
-			      buffer,
-			      read_size,
-			      file_offset,
-			      level + 1,
-			      error );
+		              buffer,
+		              read_size,
+		              file_offset,
+		              level + 1,
+		              error );
 
 		if( read_count == -1 )
 		{
@@ -3051,12 +3053,12 @@ ssize_t libphdi_internal_handle_read_buffer_from_file_io_pool(
 		}
 		read_count = libfdata_stream_read_buffer_at_offset(
 		              internal_handle->current_snapshot_values->extent_table->extent_files_stream,
-			      (intptr_t *) file_io_pool,
-			      (uint8_t *) buffer,
-			      read_size,
-			      internal_handle->current_offset,
-			      0,
-			      error );
+		              (intptr_t *) file_io_pool,
+		              (uint8_t *) buffer,
+		              read_size,
+		              internal_handle->current_offset,
+		              0,
+		              error );
 
 		if( read_count != (ssize_t) read_size )
 		{
@@ -3087,13 +3089,13 @@ ssize_t libphdi_internal_handle_read_buffer_from_file_io_pool(
 				read_size = (size_t) ( internal_handle->disk_parameters->media_size - internal_handle->current_offset );
 			}
 			read_count = libphdi_internal_handle_read_block_from_file_io_pool(
-				      internal_handle->current_snapshot_values,
+			              internal_handle->current_snapshot_values,
 			              file_io_pool,
-				      &(( (uint8_t *) buffer )[ buffer_offset ] ),
-				      read_size,
-				      internal_handle->current_offset,
-				      0,
-				      error );
+			              &(( (uint8_t *) buffer )[ buffer_offset ] ),
+			              read_size,
+			              internal_handle->current_offset,
+			              0,
+			              error );
 
 			if( read_count == -1 )
 			{
@@ -3176,11 +3178,11 @@ ssize_t libphdi_handle_read_buffer(
 	}
 #endif
 	read_count = libphdi_internal_handle_read_buffer_from_file_io_pool(
-		      internal_handle,
+	              internal_handle,
 	              internal_handle->extent_data_file_io_pool,
-		      buffer,
-		      buffer_size,
-		      error );
+	              buffer,
+	              buffer_size,
+	              error );
 
 	if( read_count == -1 )
 	{
@@ -3282,11 +3284,11 @@ ssize_t libphdi_handle_read_buffer_at_offset(
 	else
 	{
 		read_count = libphdi_internal_handle_read_buffer_from_file_io_pool(
-			      internal_handle,
+		              internal_handle,
 		              internal_handle->extent_data_file_io_pool,
-			      buffer,
-			      buffer_size,
-			      error );
+		              buffer,
+		              buffer_size,
+		              error );
 
 		if( read_count == -1 )
 		{
@@ -3328,7 +3330,7 @@ off64_t libphdi_internal_handle_seek_offset(
          int whence,
          libcerror_error_t **error )
 {
-	static char *function = "libphdi_handle_seek_offset";
+	static char *function = "libphdi_internal_handle_seek_offset";
 
 	if( internal_handle == NULL )
 	{

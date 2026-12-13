@@ -85,7 +85,12 @@ int info_handle_initialize(
 			 "%s: unable to clear info handle.",
 			 function );
 
-			goto on_error;
+			memory_free(
+			 *info_handle );
+
+			*info_handle = NULL;
+
+			return( -1 );
 		}
 		if( libphdi_handle_initialize(
 		     &( ( *info_handle )->input_handle ),
@@ -642,15 +647,15 @@ int info_handle_image_fprint(
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libphdi_image_descriptor_get_utf16_filename(
 				          image_descriptor,
-					  (uint16_t *) value_string,
-					  value_string_size,
-					  error );
+				          (uint16_t *) value_string,
+				          value_string_size,
+				          error );
 #else
 				result = libphdi_image_descriptor_get_utf8_filename(
 				          image_descriptor,
-					  (uint8_t *) value_string,
-					  value_string_size,
-					  error );
+				          (uint8_t *) value_string,
+				          value_string_size,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -821,18 +826,18 @@ int info_handle_image_fprint(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libfguid_identifier_copy_to_utf16_string(
-			  guid,
-			  (uint16_t *) guid_string,
-			  48,
-			  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-			  error );
+		          guid,
+		          (uint16_t *) guid_string,
+		          48,
+		          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+		          error );
 #else
 		result = libfguid_identifier_copy_to_utf8_string(
-			  guid,
-			  (uint8_t *) guid_string,
-			  48,
-			  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-			  error );
+		          guid,
+		          (uint8_t *) guid_string,
+		          48,
+		          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+		          error );
 #endif
 		if( result != 1 )
 		{

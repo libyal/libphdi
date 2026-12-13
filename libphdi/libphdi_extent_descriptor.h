@@ -25,8 +25,8 @@
 #include <common.h>
 #include <types.h>
 
-#include "libphdi_extern.h"
 #include "libphdi_extent_values.h"
+#include "libphdi_extern.h"
 #include "libphdi_libcerror.h"
 #include "libphdi_libcthreads.h"
 #include "libphdi_types.h"

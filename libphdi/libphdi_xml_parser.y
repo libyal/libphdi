@@ -442,7 +442,7 @@ int libphdi_xml_parser_parse_buffer(
      libcerror_error_t **error )
 {
 	libphdi_xml_parser_state_t parser_state;
-	
+
 	YY_BUFFER_STATE buffer_state = NULL;
 	static char *function        = "libphdi_xml_parser_parse_buffer";
 	int result                   = -1;

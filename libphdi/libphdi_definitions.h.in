@@ -51,16 +51,19 @@
 enum LIBPHDI_ACCESS_FLAGS
 {
 	LIBPHDI_ACCESS_FLAG_READ				= 0x01,
-/* Reserved: not supported yet */
+	/* Reserved: not supported yet
+	 */
 	LIBPHDI_ACCESS_FLAG_WRITE				= 0x02
 };
 
 /* The file access macros
  */
 #define LIBPHDI_OPEN_READ					( LIBPHDI_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBPHDI_OPEN_WRITE					( LIBPHDI_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBPHDI_OPEN_READ_WRITE					( LIBPHDI_ACCESS_FLAG_READ | LIBPHDI_ACCESS_FLAG_WRITE )
 
 /* The disk type definitions
@@ -72,7 +75,8 @@ enum LIBPHDI_DISK_TYPES
 	LIBPHDI_DISK_TYPE_FIXED					= 2
 };
 
-/* TODO remove */
+/* TODO remove
+ */
 /* The extent (storage image) type definitions
  */
 enum LIBPHDI_EXTENT_TYPE

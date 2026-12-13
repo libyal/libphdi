@@ -20,7 +20,9 @@
  */
 
 #include <common.h>
+#include <byte_stream.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <narrow_string.h>
 #include <system_string.h>
 #include <types.h>
@@ -2381,6 +2383,1758 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libphdi_handle_get_number_of_extents function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_number_of_extents(
+      libphdi_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int number_of_extents    = 0;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_handle_get_number_of_extents(
+	          handle,
+	          &number_of_extents,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "number_of_extents",
+	 number_of_extents,
+	 0 );
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_number_of_extents(
+	          NULL,
+	          &number_of_extents,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_get_number_of_snapshots function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_number_of_snapshots(
+      libphdi_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int number_of_snapshots  = 0;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_handle_get_number_of_snapshots(
+	          handle,
+	          &number_of_snapshots,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "number_of_snapshots",
+	 number_of_snapshots,
+	 0 );
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_number_of_snapshots(
+	          NULL,
+	          &number_of_snapshots,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_get_extent_descriptor_by_index function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_extent_descriptor_by_index(
+      libphdi_handle_t *handle )
+{
+	libphdi_extent_descriptor_t *extent_descriptor = NULL;
+	libcerror_error_t *error                       = NULL;
+	int result                                     = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_extent_descriptor_by_index(
+	          NULL,
+	          0,
+	          &extent_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_handle_get_extent_descriptor_by_index(
+	          handle,
+	          0,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	extent_descriptor = (libphdi_extent_descriptor_t *) 0x12345678UL;
+
+	result = libphdi_handle_get_extent_descriptor_by_index(
+	          handle,
+	          0,
+	          &extent_descriptor,
+	          &error );
+
+	extent_descriptor = NULL;
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_handle_get_extent_descriptor_by_index(
+	          handle,
+	          0,
+	          &extent_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "extent_descriptor",
+	 extent_descriptor );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( extent_descriptor != NULL )
+	{
+		libphdi_extent_descriptor_free(
+		 &extent_descriptor,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_get_snapshot_by_index function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_snapshot_by_index(
+      libphdi_handle_t *handle )
+{
+	libphdi_snapshot_t *snapshot = NULL;
+	libcerror_error_t *error     = NULL;
+	int result                   = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_snapshot_by_index(
+	          NULL,
+	          0,
+	          &snapshot,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_handle_get_snapshot_by_index(
+	          handle,
+	          0,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	snapshot = (libphdi_snapshot_t *) 0x12345678UL;
+
+	result = libphdi_handle_get_snapshot_by_index(
+	          handle,
+	          0,
+	          &snapshot,
+	          &error );
+
+	snapshot = NULL;
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_handle_get_snapshot_by_index(
+	          handle,
+	          0,
+	          &snapshot,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "snapshot",
+	 snapshot );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( snapshot != NULL )
+	{
+		libphdi_snapshot_free(
+		 &snapshot,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_set_maximum_number_of_open_handles function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_set_maximum_number_of_open_handles(
+      libphdi_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_handle_set_maximum_number_of_open_handles(
+	          handle,
+	          1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_set_maximum_number_of_open_handles(
+	          NULL,
+	          1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_get_utf8_name_size function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_utf8_name_size(
+      libphdi_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t utf8_string_size  = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_utf8_name_size(
+	          NULL,
+	          &utf8_string_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* An initialized but not opened handle has no disk parameters
+	 * hence the name is not available
+	 */
+	result = libphdi_handle_get_utf8_name_size(
+	          handle,
+	          &utf8_string_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_get_utf8_name function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_utf8_name(
+      libphdi_handle_t *handle )
+{
+	uint8_t utf8_string[ 16 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_utf8_name(
+	          NULL,
+	          utf8_string,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* An initialized but not opened handle has no disk parameters
+	 * hence the name is not available
+	 */
+	result = libphdi_handle_get_utf8_name(
+	          handle,
+	          utf8_string,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_get_utf16_name_size function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_utf16_name_size(
+      libphdi_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_utf16_name_size(
+	          NULL,
+	          &utf16_string_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* An initialized but not opened handle has no disk parameters
+	 * hence the name is not available
+	 */
+	result = libphdi_handle_get_utf16_name_size(
+	          handle,
+	          &utf16_string_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_get_utf16_name function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_get_utf16_name(
+      libphdi_handle_t *handle )
+{
+	uint16_t utf16_string[ 16 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_get_utf16_name(
+	          NULL,
+	          utf16_string,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* An initialized but not opened handle has no disk parameters
+	 * hence the name is not available
+	 */
+	result = libphdi_handle_get_utf16_name(
+	          handle,
+	          utf16_string,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_handle_set_extent_data_files_path function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_set_extent_data_files_path(
+     libphdi_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_handle_set_extent_data_files_path(
+	          handle,
+	          "test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_set_extent_data_files_path(
+	          NULL,
+	          "test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_handle_set_extent_data_files_path(
+	          handle,
+	          NULL,
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+/* Tests the libphdi_handle_set_extent_data_files_path_wide function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_set_extent_data_files_path_wide(
+     libphdi_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_handle_set_extent_data_files_path_wide(
+	          handle,
+	          L"test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_handle_set_extent_data_files_path_wide(
+	          NULL,
+	          L"test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_handle_set_extent_data_files_path_wide(
+	          handle,
+	          NULL,
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
+
+const char *phdi_test_handle_expanding_xml_data =
+	"<?xml version='1.0' encoding='UTF-8'?>\n"
+	"<Parallels_disk_image Version=\"1.0\">\n"
+	"    <Disk_Parameters>\n"
+	"        <Disk_size>4</Disk_size>\n"
+	"        <Cylinders>1</Cylinders>\n"
+	"        <Heads>1</Heads>\n"
+	"        <Sectors>4</Sectors>\n"
+	"        <Padding>0</Padding>\n"
+	"        <Name>synth_exp</Name>\n"
+	"        <LogicSectorSize>512</LogicSectorSize>\n"
+	"        <PhysicalSectorSize>4096</PhysicalSectorSize>\n"
+	"    </Disk_Parameters>\n"
+	"    <StorageData>\n"
+	"        <Storage>\n"
+	"            <Start>0</Start>\n"
+	"            <End>4</End>\n"
+	"            <Blocksize>2048</Blocksize>\n"
+	"            <Image>\n"
+	"                <GUID>{11111111-2222-3333-4444-555555555555}</GUID>\n"
+	"                <Type>Compressed</Type>\n"
+	"                <File>child.hds</File>\n"
+	"            </Image>\n"
+	"            <Image>\n"
+	"                <GUID>{5fbaabe3-6958-40ff-92a7-860e329aab41}</GUID>\n"
+	"                <Type>Compressed</Type>\n"
+	"                <File>parent.hds</File>\n"
+	"            </Image>\n"
+	"        </Storage>\n"
+	"    </StorageData>\n"
+	"    <Snapshots>\n"
+	"        <Shot>\n"
+	"            <GUID>{11111111-2222-3333-4444-555555555555}</GUID>\n"
+	"            <ParentGUID>{5fbaabe3-6958-40ff-92a7-860e329aab41}</ParentGUID>\n"
+	"        </Shot>\n"
+	"        <Shot>\n"
+	"            <GUID>{5fbaabe3-6958-40ff-92a7-860e329aab41}</GUID>\n"
+	"            <ParentGUID>{00000000-0000-0000-0000-000000000000}</ParentGUID>\n"
+	"        </Shot>\n"
+	"    </Snapshots>\n"
+	"</Parallels_disk_image>\n";
+
+const char *phdi_test_handle_fixed_xml_data =
+	"<?xml version='1.0' encoding='UTF-8'?>\n"
+	"<Parallels_disk_image Version=\"1.0\">\n"
+	"    <Disk_Parameters>\n"
+	"        <Disk_size>4</Disk_size>\n"
+	"        <Name>synth_fix</Name>\n"
+	"    </Disk_Parameters>\n"
+	"    <StorageData>\n"
+	"        <Storage>\n"
+	"            <Start>0</Start>\n"
+	"            <End>4</End>\n"
+	"            <Blocksize>2048</Blocksize>\n"
+	"            <Image>\n"
+	"                <GUID>{5fbaabe3-6958-40ff-92a7-860e329aab41}</GUID>\n"
+	"                <Type>Plain</Type>\n"
+	"                <File>plain.hds</File>\n"
+	"            </Image>\n"
+	"        </Storage>\n"
+	"    </StorageData>\n"
+	"    <Snapshots>\n"
+	"        <Shot>\n"
+	"            <GUID>{5fbaabe3-6958-40ff-92a7-860e329aab41}</GUID>\n"
+	"            <ParentGUID>{00000000-0000-0000-0000-000000000000}</ParentGUID>\n"
+	"        </Shot>\n"
+	"    </Snapshots>\n"
+	"</Parallels_disk_image>\n";
+
+/* Tests handle reading and seeking on a synthetic expanding disk with snapshots
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_synthetic_expanding(
+     void )
+{
+	uint8_t child_image[ 1024 ];
+	uint8_t parent_image[ 1024 ];
+	uint8_t read_buffer[ 2048 ];
+	uint8_t utf8_name[ 32 ];
+	uint16_t utf16_name[ 32 ];
+
+	libbfio_handle_t *child_io_handle              = NULL;
+	libbfio_handle_t *parent_io_handle             = NULL;
+	libbfio_handle_t *xml_io_handle                = NULL;
+	libbfio_pool_t *file_io_pool                   = NULL;
+	libcerror_error_t *error                       = NULL;
+	libphdi_extent_descriptor_t *extent_descriptor = NULL;
+	libphdi_handle_t *handle                       = NULL;
+	libphdi_snapshot_t *snapshot                   = NULL;
+	size64_t media_size                            = 0;
+	size_t name_size                               = 0;
+	ssize_t read_count                             = 0;
+	off64_t offset                                 = 0;
+	int entry_index                                = 0;
+	int number_of_extents                          = 0;
+	int number_of_snapshots                        = 0;
+	int result                                     = 0;
+
+	/* Build synthetic sparse child and parent images (block_size = 1 sector = 512 bytes)
+	 */
+	if( memory_set(
+	     child_image,
+	     0,
+	     1024 ) == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_copy(
+	     child_image,
+	     "WithoutFreeSpace",
+	     16 ) == NULL )
+	{
+		goto on_error;
+	}
+	byte_stream_copy_from_uint32_little_endian(
+	 &( child_image[ 16 ] ),
+	 2 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( child_image[ 28 ] ),
+	 1 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( child_image[ 32 ] ),
+	 4 );
+	byte_stream_copy_from_uint64_little_endian(
+	 &( child_image[ 36 ] ),
+	 (uint64_t) 4 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( child_image[ 48 ] ),
+	 1 );
+	/* Child BAT: block 2 -> sector 1
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( child_image[ 64 + 8 ] ),
+	 1 );
+	if( memory_set(
+	     &( child_image[ 512 ] ),
+	     'C',
+	     512 ) == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_copy(
+	     parent_image,
+	     child_image,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_set(
+	     &( parent_image[ 64 ] ),
+	     0,
+	     1024 - 64 ) == NULL )
+	{
+		goto on_error;
+	}
+	/* Parent BAT: block 0 -> sector 1
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( parent_image[ 64 ] ),
+	 1 );
+	if( memory_set(
+	     &( parent_image[ 512 ] ),
+	     'P',
+	     512 ) == NULL )
+	{
+		goto on_error;
+	}
+	/* Initialize handle and open XML from memory
+	 */
+	result = libphdi_handle_initialize(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = phdi_test_open_file_io_handle(
+	          &xml_io_handle,
+	          (uint8_t *) phdi_test_handle_expanding_xml_data,
+	          narrow_string_length(
+	           phdi_test_handle_expanding_xml_data ),
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_handle_open_file_io_handle(
+	          handle,
+	          xml_io_handle,
+	          LIBPHDI_OPEN_READ,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Create file IO pool for child (entry 0) and parent (entry 1)
+	 */
+	result = libbfio_pool_initialize(
+	          &file_io_pool,
+	          0,
+	          LIBBFIO_POOL_UNLIMITED_NUMBER_OF_OPEN_HANDLES,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = phdi_test_open_file_io_handle(
+	          &child_io_handle,
+	          child_image,
+	          1024,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_pool_append_handle(
+	          file_io_pool,
+	          &entry_index,
+	          child_io_handle,
+	          LIBBFIO_OPEN_READ,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	child_io_handle = NULL;
+
+	result = phdi_test_open_file_io_handle(
+	          &parent_io_handle,
+	          parent_image,
+	          1024,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_pool_append_handle(
+	          file_io_pool,
+	          &entry_index,
+	          parent_io_handle,
+	          LIBBFIO_OPEN_READ,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	parent_io_handle = NULL;
+
+	result = libphdi_handle_open_extent_data_files_file_io_pool(
+	          handle,
+	          file_io_pool,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test metadata getters
+	 */
+	result = libphdi_handle_get_media_size(
+	          handle,
+	          &media_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT64(
+	 "media_size",
+	 media_size,
+	 (uint64_t) 2048 );
+
+	result = libphdi_handle_get_utf8_name_size(
+	          handle,
+	          &name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_SIZE(
+	 "name_size",
+	 name_size,
+	 (size_t) 10 );
+
+	result = libphdi_handle_get_utf8_name(
+	          handle,
+	          utf8_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_handle_get_utf16_name_size(
+	          handle,
+	          &name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_SIZE(
+	 "name_size",
+	 name_size,
+	 (size_t) 10 );
+
+	result = libphdi_handle_get_utf16_name(
+	          handle,
+	          utf16_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_handle_get_number_of_extents(
+	          handle,
+	          &number_of_extents,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "number_of_extents",
+	 number_of_extents,
+	 1 );
+
+	result = libphdi_handle_get_extent_descriptor_by_index(
+	          handle,
+	          0,
+	          &extent_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_extent_descriptor_free(
+	          &extent_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_handle_get_number_of_snapshots(
+	          handle,
+	          &number_of_snapshots,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "number_of_snapshots",
+	 number_of_snapshots,
+	 2 );
+
+	result = libphdi_handle_get_snapshot_by_index(
+	          handle,
+	          0,
+	          &snapshot,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_snapshot_free(
+	          &snapshot,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test reading all 2048 bytes across parent block, sparse block, child block, sparse block
+	 */
+	read_count = libphdi_handle_read_buffer(
+	              handle,
+	              read_buffer,
+	              2048,
+	              &error );
+
+	PHDI_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) 2048 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "read_buffer[ 0 ]",
+	 read_buffer[ 0 ],
+	 (uint8_t) 'P' );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "read_buffer[ 512 ]",
+	 read_buffer[ 512 ],
+	 (uint8_t) 0 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "read_buffer[ 1024 ]",
+	 read_buffer[ 1024 ],
+	 (uint8_t) 'C' );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "read_buffer[ 1536 ]",
+	 read_buffer[ 1536 ],
+	 (uint8_t) 0 );
+
+	/* Test reading at EOF returns 0
+	 */
+	read_count = libphdi_handle_read_buffer(
+	              handle,
+	              read_buffer,
+	              64,
+	              &error );
+
+	PHDI_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) 0 );
+
+	/* Test seek_offset and get_offset
+	 */
+	offset = libphdi_handle_seek_offset(
+	          handle,
+	          512,
+	          SEEK_SET,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 offset,
+	 (int64_t) 512 );
+
+	offset = libphdi_handle_seek_offset(
+	          handle,
+	          512,
+	          SEEK_CUR,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 offset,
+	 (int64_t) 1024 );
+
+	offset = libphdi_handle_seek_offset(
+	          handle,
+	          -512,
+	          SEEK_END,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 offset,
+	 (int64_t) 1536 );
+
+	result = libphdi_handle_get_offset(
+	          handle,
+	          &offset,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 offset,
+	 (int64_t) 1536 );
+
+	/* Test read_buffer_at_offset
+	 */
+	read_count = libphdi_handle_read_buffer_at_offset(
+	              handle,
+	              read_buffer,
+	              64,
+	              1024,
+	              &error );
+
+	PHDI_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) 64 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "read_buffer[ 0 ]",
+	 read_buffer[ 0 ],
+	 (uint8_t) 'C' );
+
+	/* Test signal_abort and close
+	 */
+	result = libphdi_handle_signal_abort(
+	          handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_handle_close(
+	          handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libphdi_handle_free(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_pool_free(
+	          &file_io_pool,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = phdi_test_close_file_io_handle(
+	          &xml_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( extent_descriptor != NULL )
+	{
+		libphdi_extent_descriptor_free(
+		 &extent_descriptor,
+		 NULL );
+	}
+	if( snapshot != NULL )
+	{
+		libphdi_snapshot_free(
+		 &snapshot,
+		 NULL );
+	}
+	if( child_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &child_io_handle,
+		 NULL );
+	}
+	if( parent_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &parent_io_handle,
+		 NULL );
+	}
+	if( handle != NULL )
+	{
+		libphdi_handle_free(
+		 &handle,
+		 NULL );
+	}
+	if( file_io_pool != NULL )
+	{
+		libbfio_pool_free(
+		 &file_io_pool,
+		 NULL );
+	}
+	if( xml_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &xml_io_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests handle reading on a synthetic fixed (plain) disk
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_handle_synthetic_fixed(
+     void )
+{
+	uint8_t plain_image[ 2048 ];
+	uint8_t read_buffer[ 2048 ];
+
+	libbfio_handle_t *plain_io_handle = NULL;
+	libbfio_handle_t *xml_io_handle   = NULL;
+	libbfio_pool_t *file_io_pool      = NULL;
+	libcerror_error_t *error          = NULL;
+	libphdi_handle_t *handle          = NULL;
+	ssize_t read_count                = 0;
+	int entry_index                   = 0;
+	int result                        = 0;
+
+	if( memory_set(
+	     plain_image,
+	     'F',
+	     2048 ) == NULL )
+	{
+		goto on_error;
+	}
+	result = libphdi_handle_initialize(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = phdi_test_open_file_io_handle(
+	          &xml_io_handle,
+	          (uint8_t *) phdi_test_handle_fixed_xml_data,
+	          narrow_string_length(
+	           phdi_test_handle_fixed_xml_data ),
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_handle_open_file_io_handle(
+	          handle,
+	          xml_io_handle,
+	          LIBPHDI_OPEN_READ,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_pool_initialize(
+	          &file_io_pool,
+	          0,
+	          LIBBFIO_POOL_UNLIMITED_NUMBER_OF_OPEN_HANDLES,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = phdi_test_open_file_io_handle(
+	          &plain_io_handle,
+	          plain_image,
+	          2048,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_pool_append_handle(
+	          file_io_pool,
+	          &entry_index,
+	          plain_io_handle,
+	          LIBBFIO_OPEN_READ,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	plain_io_handle = NULL;
+
+	result = libphdi_handle_open_extent_data_files_file_io_pool(
+	          handle,
+	          file_io_pool,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	read_count = libphdi_handle_read_buffer_at_offset(
+	              handle,
+	              read_buffer,
+	              1024,
+	              512,
+	              &error );
+
+	PHDI_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) 1024 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "read_buffer[ 0 ]",
+	 read_buffer[ 0 ],
+	 (uint8_t) 'F' );
+
+	result = libphdi_handle_close(
+	          handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libphdi_handle_free(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_pool_free(
+	          &file_io_pool,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = phdi_test_close_file_io_handle(
+	          &xml_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( plain_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &plain_io_handle,
+		 NULL );
+	}
+	if( handle != NULL )
+	{
+		libphdi_handle_free(
+		 &handle,
+		 NULL );
+	}
+	if( file_io_pool != NULL )
+	{
+		libbfio_pool_free(
+		 &file_io_pool,
+		 NULL );
+	}
+	if( xml_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &xml_io_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
+
+/* Tests the libphdi_internal_handle_open_read,
+ * libphdi_internal_handle_read_buffer_from_file_io_pool and
+ * libphdi_internal_handle_seek_offset error cases
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_internal_handle_error_cases(
+     void )
+{
+	uint8_t buffer[ 16 ];
+
+	libcerror_error_t *error = NULL;
+	libphdi_handle_t *handle = NULL;
+	ssize_t read_count       = 0;
+	off64_t offset           = 0;
+	int result               = 0;
+
+	result = libphdi_handle_initialize(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_internal_handle_open_read(
+	          NULL,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	read_count = libphdi_internal_handle_read_buffer_from_file_io_pool(
+	              NULL,
+	              NULL,
+	              buffer,
+	              16,
+	              &error );
+
+	PHDI_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	read_count = libphdi_internal_handle_read_buffer_from_file_io_pool(
+	              (libphdi_internal_handle_t *) handle,
+	              NULL,
+	              buffer,
+	              16,
+	              &error );
+
+	PHDI_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	offset = libphdi_internal_handle_seek_offset(
+	          NULL,
+	          0,
+	          SEEK_SET,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 offset,
+	 (int64_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	offset = libphdi_internal_handle_seek_offset(
+	          (libphdi_internal_handle_t *) handle,
+	          0,
+	          SEEK_SET,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT64(
+	 "offset",
+	 offset,
+	 (int64_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_handle_free(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( handle != NULL )
+	{
+		libphdi_handle_free(
+		 &handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -2552,14 +4306,6 @@ int main(
 		 phdi_test_handle_signal_abort,
 		 handle );
 
-#if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
-
-		/* TODO: add tests for libphdi_internal_handle_open_read */
-
-		/* TODO: add tests for libphdi_internal_handle_read_buffer_from_file_io_pool */
-
-#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
-
 		PHDI_TEST_RUN_WITH_ARGS(
 		 "libphdi_handle_read_buffer",
 		 phdi_test_handle_read_buffer,
@@ -2569,12 +4315,6 @@ int main(
 		 "libphdi_handle_read_buffer_at_offset",
 		 phdi_test_handle_read_buffer_at_offset,
 		 handle );
-
-#if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
-
-		/* TODO: add tests for libphdi_internal_handle_seek_offset */
-
-#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
 		PHDI_TEST_RUN_WITH_ARGS(
 		 "libphdi_handle_seek_offset",
@@ -2590,14 +4330,6 @@ int main(
 		 "libphdi_handle_get_media_size",
 		 phdi_test_handle_get_media_size,
 		 handle );
-
-		/* TODO: add tests for libphdi_handle_get_utf8_name_size */
-
-		/* TODO: add tests for libphdi_handle_get_utf8_name */
-
-		/* TODO: add tests for libphdi_handle_get_utf16_name_size */
-
-		/* TODO: add tests for libphdi_handle_get_utf16_name */
 
 		/* Clean up
 		 */
@@ -2637,6 +4369,123 @@ int main(
 	         "error",
 	         error );
 	}
+#endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
+
+#if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
+
+	/* Initialize a handle for tests that do not require a source
+	 */
+	result = libphdi_handle_initialize(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "handle",
+	 handle );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_number_of_extents",
+	 phdi_test_handle_get_number_of_extents,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_number_of_snapshots",
+	 phdi_test_handle_get_number_of_snapshots,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_extent_descriptor_by_index",
+	 phdi_test_handle_get_extent_descriptor_by_index,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_snapshot_by_index",
+	 phdi_test_handle_get_snapshot_by_index,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_set_maximum_number_of_open_handles",
+	 phdi_test_handle_set_maximum_number_of_open_handles,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_set_extent_data_files_path",
+	 phdi_test_handle_set_extent_data_files_path,
+	 handle );
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_set_extent_data_files_path_wide",
+	 phdi_test_handle_set_extent_data_files_path_wide,
+	 handle );
+
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_utf8_name_size",
+	 phdi_test_handle_get_utf8_name_size,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_utf8_name",
+	 phdi_test_handle_get_utf8_name,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_utf16_name_size",
+	 phdi_test_handle_get_utf16_name_size,
+	 handle );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_handle_get_utf16_name",
+	 phdi_test_handle_get_utf16_name,
+	 handle );
+
+	/* Clean up
+	 */
+	result = libphdi_handle_free(
+	          &handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "handle",
+	 handle );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_RUN(
+	 "libphdi_handle_synthetic_expanding",
+	 phdi_test_handle_synthetic_expanding );
+
+	PHDI_TEST_RUN(
+	 "libphdi_handle_synthetic_fixed",
+	 phdi_test_handle_synthetic_fixed );
+
+#if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
+
+	PHDI_TEST_RUN(
+	 "libphdi_internal_handle_error_cases",
+	 phdi_test_internal_handle_error_cases );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
+
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 
 	return( EXIT_SUCCESS );

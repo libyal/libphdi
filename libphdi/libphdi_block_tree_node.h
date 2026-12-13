@@ -26,8 +26,8 @@
 #include <types.h>
 
 #include "libphdi_block_descriptor.h"
-#include "libphdi_libcerror.h"
 #include "libphdi_libcdata.h"
+#include "libphdi_libcerror.h"
 
 #if defined( __cplusplus )
 extern "C" {

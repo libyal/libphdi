@@ -64,10 +64,37 @@ int libphdi_extent_values_set_range(
      off64_t end_offset,
      libcerror_error_t **error );
 
+int libphdi_extent_values_get_type(
+     libphdi_extent_values_t *extent_values,
+     int *type,
+     libcerror_error_t **error );
+
 int libphdi_extent_values_get_range(
      libphdi_extent_values_t *extent_values,
      off64_t *offset,
      size64_t *size,
+     libcerror_error_t **error );
+
+int libphdi_extent_values_get_utf8_filename_size(
+     libphdi_extent_values_t *extent_values,
+     size_t *utf8_string_size,
+     libcerror_error_t **error );
+
+int libphdi_extent_values_get_utf8_filename(
+     libphdi_extent_values_t *extent_values,
+     uint8_t *utf8_string,
+     size_t utf8_string_size,
+     libcerror_error_t **error );
+
+int libphdi_extent_values_get_utf16_filename_size(
+     libphdi_extent_values_t *extent_values,
+     size_t *utf16_string_size,
+     libcerror_error_t **error );
+
+int libphdi_extent_values_get_utf16_filename(
+     libphdi_extent_values_t *extent_values,
+     uint16_t *utf16_string,
+     size_t utf16_string_size,
      libcerror_error_t **error );
 
 int libphdi_extent_values_get_number_of_images(

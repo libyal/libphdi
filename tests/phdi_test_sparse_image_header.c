@@ -20,7 +20,9 @@
  */
 
 #include <common.h>
+#include <byte_stream.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -278,6 +280,684 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libphdi_sparse_image_header_read_data function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_sparse_image_header_read_data(
+     void )
+{
+	uint8_t invalid_data[ 64 ];
+
+	libcerror_error_t *error                           = NULL;
+	libphdi_sparse_image_header_t *sparse_image_header = NULL;
+	int result                                         = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_sparse_image_header_initialize(
+	          &sparse_image_header,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "sparse_image_header",
+	 sparse_image_header );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          phdi_test_sparse_image_header_data1,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT32(
+	 "sparse_image_header->block_size",
+	 sparse_image_header->block_size,
+	 2048 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT32(
+	 "sparse_image_header->number_of_allocation_table_entries",
+	 sparse_image_header->number_of_allocation_table_entries,
+	 410 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT64(
+	 "sparse_image_header->number_of_sectors",
+	 sparse_image_header->number_of_sectors,
+	 (uint64_t) 839680 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT32(
+	 "sparse_image_header->data_start_sector",
+	 sparse_image_header->data_start_sector,
+	 2048 );
+
+	/* Test error cases
+	 */
+	result = libphdi_sparse_image_header_read_data(
+	          NULL,
+	          phdi_test_sparse_image_header_data1,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          NULL,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          phdi_test_sparse_image_header_data1,
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          phdi_test_sparse_image_header_data1,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test with invalid signature
+	 */
+	if( memory_copy(
+	     invalid_data,
+	     phdi_test_sparse_image_header_data1,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+
+	invalid_data[ 0 ] = 'X';
+
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          invalid_data,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test with unsupported format version
+	 */
+	if( memory_copy(
+	     invalid_data,
+	     phdi_test_sparse_image_header_data1,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( invalid_data[ 16 ] ),
+	 1 );
+
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          invalid_data,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test with zero block size
+	 */
+	if( memory_copy(
+	     invalid_data,
+	     phdi_test_sparse_image_header_data1,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( invalid_data[ 28 ] ),
+	 0 );
+
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          invalid_data,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_sparse_image_header_free(
+	          &sparse_image_header,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "sparse_image_header",
+	 sparse_image_header );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( sparse_image_header != NULL )
+	{
+		libphdi_sparse_image_header_free(
+		 &sparse_image_header,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_sparse_image_header_read_file_io_handle function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_sparse_image_header_read_file_io_handle(
+     void )
+{
+	uint8_t invalid_data[ 64 ];
+
+	libbfio_handle_t *file_io_handle                   = NULL;
+	libcerror_error_t *error                           = NULL;
+	libphdi_sparse_image_header_t *sparse_image_header = NULL;
+	int result                                         = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_sparse_image_header_initialize(
+	          &sparse_image_header,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "sparse_image_header",
+	 sparse_image_header );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = phdi_test_open_file_io_handle(
+	          &file_io_handle,
+	          phdi_test_sparse_image_header_data1,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_sparse_image_header_read_file_io_handle(
+	          sparse_image_header,
+	          file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_sparse_image_header_read_file_io_handle(
+	          NULL,
+	          file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_sparse_image_header_read_file_io_handle(
+	          sparse_image_header,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = phdi_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test with truncated data
+	 */
+	result = phdi_test_open_file_io_handle(
+	          &file_io_handle,
+	          phdi_test_sparse_image_header_data1,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_sparse_image_header_read_file_io_handle(
+	          sparse_image_header,
+	          file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = phdi_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test with invalid data
+	 */
+	if( memory_set(
+	     invalid_data,
+	     0,
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+
+	result = phdi_test_open_file_io_handle(
+	          &file_io_handle,
+	          invalid_data,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_sparse_image_header_read_file_io_handle(
+	          sparse_image_header,
+	          file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = phdi_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 */
+	result = libphdi_sparse_image_header_free(
+	          &sparse_image_header,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "sparse_image_header",
+	 sparse_image_header );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( sparse_image_header != NULL )
+	{
+		libphdi_sparse_image_header_free(
+		 &sparse_image_header,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_sparse_image_header_get_block_size function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_sparse_image_header_get_block_size(
+     void )
+{
+	libcerror_error_t *error                           = NULL;
+	libphdi_sparse_image_header_t *sparse_image_header = NULL;
+	size64_t block_size                                = 0;
+	int result                                         = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_sparse_image_header_initialize(
+	          &sparse_image_header,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "sparse_image_header",
+	 sparse_image_header );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_sparse_image_header_read_data(
+	          sparse_image_header,
+	          phdi_test_sparse_image_header_data1,
+	          64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_sparse_image_header_get_block_size(
+	          sparse_image_header,
+	          &block_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT64(
+	 "block_size",
+	 block_size,
+	 (uint64_t) ( 2048 * 512 ) );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_sparse_image_header_get_block_size(
+	          NULL,
+	          &block_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_sparse_image_header_get_block_size(
+	          sparse_image_header,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_sparse_image_header_free(
+	          &sparse_image_header,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "sparse_image_header",
+	 sparse_image_header );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( sparse_image_header != NULL )
+	{
+		libphdi_sparse_image_header_free(
+		 &sparse_image_header,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
 /* The main program
@@ -305,19 +985,24 @@ int main(
 	 "libphdi_sparse_image_header_free",
 	 phdi_test_sparse_image_header_free );
 
-	/* TODO: add tests for libphdi_sparse_image_header_read_data */
+	PHDI_TEST_RUN(
+	 "libphdi_sparse_image_header_read_data",
+	 phdi_test_sparse_image_header_read_data );
 
-	/* TODO: add tests for libphdi_sparse_image_header_read_file_io_handle */
+	PHDI_TEST_RUN(
+	 "libphdi_sparse_image_header_read_file_io_handle",
+	 phdi_test_sparse_image_header_read_file_io_handle );
+
+	PHDI_TEST_RUN(
+	 "libphdi_sparse_image_header_get_block_size",
+	 phdi_test_sparse_image_header_get_block_size );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
 
 #if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
-
 on_error:
 	return( EXIT_FAILURE );
-
-#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
+#endif
 }
-

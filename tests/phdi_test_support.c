@@ -96,6 +96,48 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libphdi_get_access_flags_read_write function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_get_access_flags_read_write(
+     void )
+{
+	int access_flags = 0;
+
+	access_flags = libphdi_get_access_flags_read_write();
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "access_flags",
+	 access_flags,
+	 (LIBPHDI_ACCESS_FLAG_READ | LIBPHDI_ACCESS_FLAG_WRITE) );
+
+	return( 1 );
+
+on_error:
+	return( 0 );
+}
+
+/* Tests the libphdi_get_access_flags_write function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_get_access_flags_write(
+     void )
+{
+	int access_flags = 0;
+
+	access_flags = libphdi_get_access_flags_write();
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "access_flags",
+	 access_flags,
+	 LIBPHDI_ACCESS_FLAG_WRITE );
+
+	return( 1 );
+
+on_error:
+	return( 0 );
+}
+
 /* Tests the libphdi_get_codepage function
  * Returns 1 if successful or 0 if not
  */
@@ -696,6 +738,142 @@ int phdi_test_check_file_signature_file_io_handle(
 	 "error",
 	 error );
 
+	/* Test check file signature with WithoutFreeSpace header
+	 */
+	if( memory_copy(
+	     empty_block,
+	     "WithoutFreeSpace",
+	     16 ) == NULL )
+	{
+		goto on_error;
+	}
+
+	result = phdi_test_open_file_io_handle(
+	          &file_io_handle,
+	          empty_block,
+	          sizeof( uint8_t ) * 64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = phdi_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test check file signature with WithouFreSpacExt header
+	 */
+	if( memory_copy(
+	     empty_block,
+	     "WithouFreSpacExt",
+	     16 ) == NULL )
+	{
+		goto on_error;
+	}
+
+	result = phdi_test_open_file_io_handle(
+	          &file_io_handle,
+	          empty_block,
+	          sizeof( uint8_t ) * 64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = phdi_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test check file signature with XML footer
+	 */
+	if( memory_set(
+	     empty_block,
+	     ' ',
+	     64 ) == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_copy(
+	     &( empty_block[ 40 ] ),
+	     "</Parallels_disk_image>\n",
+	     24 ) == NULL )
+	{
+		goto on_error;
+	}
+
+	result = phdi_test_open_file_io_handle(
+	          &file_io_handle,
+	          empty_block,
+	          sizeof( uint8_t ) * 64,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libphdi_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = phdi_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
 	return( 1 );
 
 on_error:
@@ -756,6 +934,14 @@ int main(
 	PHDI_TEST_RUN(
 	 "libphdi_get_access_flags_read",
 	 phdi_test_get_access_flags_read );
+
+	PHDI_TEST_RUN(
+	 "libphdi_get_access_flags_read_write",
+	 phdi_test_get_access_flags_read_write );
+
+	PHDI_TEST_RUN(
+	 "libphdi_get_access_flags_write",
+	 phdi_test_get_access_flags_write );
 
 	PHDI_TEST_RUN(
 	 "libphdi_get_codepage",

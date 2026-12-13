@@ -27,8 +27,8 @@
 #endif
 
 #include "pyphdi_error.h"
-#include "pyphdi_image_descriptor.h"
 #include "pyphdi_handle.h"
+#include "pyphdi_image_descriptor.h"
 #include "pyphdi_integer.h"
 #include "pyphdi_libcerror.h"
 #include "pyphdi_libphdi.h"
@@ -37,7 +37,8 @@
 
 PyMethodDef pyphdi_image_descriptor_object_methods[] = {
 
-	/* Functions to access the image descriptor values */
+	/* Functions to access the image descriptor values
+	 */
 
 	{ "get_type",
 	  (PyCFunction) pyphdi_image_descriptor_get_type,
@@ -178,7 +179,7 @@ PyObject *pyphdi_image_descriptor_new(
            PyObject *parent_object )
 {
 	pyphdi_image_descriptor_t *pyphdi_image_descriptor = NULL;
-	static char *function                                = "pyphdi_image_descriptor_new";
+	static char *function                              = "pyphdi_image_descriptor_new";
 
 	if( image_descriptor == NULL )
 	{
@@ -190,8 +191,8 @@ PyObject *pyphdi_image_descriptor_new(
 		return( NULL );
 	}
 	pyphdi_image_descriptor = PyObject_New(
-	                            struct pyphdi_image_descriptor,
-	                            &pyphdi_image_descriptor_type_object );
+	                           struct pyphdi_image_descriptor,
+	                           &pyphdi_image_descriptor_type_object );
 
 	if( pyphdi_image_descriptor == NULL )
 	{
@@ -449,10 +450,10 @@ PyObject *pyphdi_image_descriptor_get_filename(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libphdi_image_descriptor_get_utf8_filename(
-		  pyphdi_image_descriptor->image_descriptor,
-		  filename,
-		  filename_size,
-		  &error );
+	          pyphdi_image_descriptor->image_descriptor,
+	          filename,
+	          filename_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -474,9 +475,9 @@ PyObject *pyphdi_image_descriptor_get_filename(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) filename,
-			 (Py_ssize_t) filename_size - 1,
-			 NULL );
+	                 (char *) filename,
+	                 (Py_ssize_t) filename_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 filename );

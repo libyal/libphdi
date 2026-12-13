@@ -91,7 +91,12 @@ int mount_handle_initialize(
 		 "%s: unable to clear mount handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *mount_handle );
+
+		*mount_handle = NULL;
+
+		return( -1 );
 	}
 	if( mount_file_system_initialize(
 	     &( ( *mount_handle )->file_system ),
@@ -406,7 +411,8 @@ int mount_handle_close(
 
 			goto on_error;
 		}
-/* TODO remove phdi_handle from file system */
+		/* TODO remove phdi_handle from file system
+		 */
 
 		if( libphdi_handle_close(
 		     phdi_handle,

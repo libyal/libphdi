@@ -438,6 +438,214 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libphdi_extent_descriptor_get_number_of_images function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_extent_descriptor_get_number_of_images(
+      libphdi_extent_descriptor_t *extent_descriptor )
+{
+	libcerror_error_t *error = NULL;
+	int number_of_images     = 0;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_extent_descriptor_get_number_of_images(
+	          extent_descriptor,
+	          &number_of_images,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "number_of_images",
+	 number_of_images,
+	 1 );
+
+	/* Test error cases
+	 */
+	result = libphdi_extent_descriptor_get_number_of_images(
+	          NULL,
+	          &number_of_images,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_extent_descriptor_get_image_descriptor_by_index function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_extent_descriptor_get_image_descriptor_by_index(
+      libphdi_extent_descriptor_t *extent_descriptor )
+{
+	libphdi_image_descriptor_t *image_descriptor = NULL;
+	libcerror_error_t *error                     = NULL;
+	int result                                   = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_extent_descriptor_get_image_descriptor_by_index(
+	          extent_descriptor,
+	          0,
+	          &image_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "image_descriptor",
+	 image_descriptor );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_image_descriptor_free(
+	          &image_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "image_descriptor",
+	 image_descriptor );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_extent_descriptor_get_image_descriptor_by_index(
+	          NULL,
+	          0,
+	          &image_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_extent_descriptor_get_image_descriptor_by_index(
+	          extent_descriptor,
+	          0,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	image_descriptor = (libphdi_image_descriptor_t *) 0x12345678UL;
+
+	result = libphdi_extent_descriptor_get_image_descriptor_by_index(
+	          extent_descriptor,
+	          0,
+	          &image_descriptor,
+	          &error );
+
+	image_descriptor = NULL;
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_extent_descriptor_get_image_descriptor_by_index(
+	          extent_descriptor,
+	          1,
+	          &image_descriptor,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "image_descriptor",
+	 image_descriptor );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( image_descriptor != NULL )
+	{
+		libphdi_image_descriptor_free(
+		 &image_descriptor,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -587,9 +795,15 @@ int main(
 	 phdi_test_extent_descriptor_get_range,
 	 extent_descriptor );
 
-	/* TODO add tests for libphdi_extent_values_get_number_of_images */
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_extent_descriptor_get_number_of_images",
+	 phdi_test_extent_descriptor_get_number_of_images,
+	 extent_descriptor );
 
-	/* TODO add tests for libphdi_extent_values_get_image_values_by_index */
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_extent_descriptor_get_image_descriptor_by_index",
+	 phdi_test_extent_descriptor_get_image_descriptor_by_index,
+	 extent_descriptor );
 
 	/* Clean up
 	 */

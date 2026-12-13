@@ -270,6 +270,1019 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libphdi_disk_parameters_get_media_size function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_disk_parameters_get_media_size(
+     void )
+{
+	libcerror_error_t *error                   = NULL;
+	libphdi_disk_parameters_t *disk_parameters = NULL;
+	size64_t media_size                        = 0;
+	int result                                 = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_disk_parameters_initialize(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	disk_parameters->media_size = 4096;
+
+	/* Test regular cases
+	 */
+	result = libphdi_disk_parameters_get_media_size(
+	          disk_parameters,
+	          &media_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT64(
+	 "media_size",
+	 media_size,
+	 (uint64_t) 4096 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_disk_parameters_get_media_size(
+	          NULL,
+	          &media_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_get_media_size(
+	          disk_parameters,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_disk_parameters_free(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( disk_parameters != NULL )
+	{
+		libphdi_disk_parameters_free(
+		 &disk_parameters,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_disk_parameters_set_name function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_disk_parameters_set_name(
+     void )
+{
+	libcerror_error_t *error                   = NULL;
+	libphdi_disk_parameters_t *disk_parameters = NULL;
+	int result                                 = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_disk_parameters_initialize(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases before name is set
+	 */
+	result = libphdi_disk_parameters_set_name(
+	          NULL,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          NULL,
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	/* Test libphdi_disk_parameters_set_name with malloc failing
+	 */
+	phdi_test_malloc_attempts_before_fail = 0;
+
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	if( phdi_test_malloc_attempts_before_fail != -1 )
+	{
+		phdi_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		PHDI_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Test libphdi_disk_parameters_set_name with memcpy failing
+	 */
+	phdi_test_memcpy_attempts_before_fail = 0;
+
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	if( phdi_test_memcpy_attempts_before_fail != -1 )
+	{
+		phdi_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		PHDI_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	/* Test regular cases
+	 */
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test setting name when already set
+	 */
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test2",
+	          6,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_disk_parameters_free(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( disk_parameters != NULL )
+	{
+		libphdi_disk_parameters_free(
+		 &disk_parameters,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_disk_parameters_get_utf8_name_size function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_disk_parameters_get_utf8_name_size(
+     void )
+{
+	libcerror_error_t *error                   = NULL;
+	libphdi_disk_parameters_t *disk_parameters = NULL;
+	size_t utf8_name_size                      = 0;
+	int result                                 = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_disk_parameters_initialize(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test when name is not set
+	 */
+	result = libphdi_disk_parameters_get_utf8_name_size(
+	          disk_parameters,
+	          &utf8_name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_disk_parameters_get_utf8_name_size(
+	          disk_parameters,
+	          &utf8_name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_name_size",
+	 utf8_name_size,
+	 (size_t) 5 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_disk_parameters_get_utf8_name_size(
+	          NULL,
+	          &utf8_name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_get_utf8_name_size(
+	          disk_parameters,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_disk_parameters_free(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( disk_parameters != NULL )
+	{
+		libphdi_disk_parameters_free(
+		 &disk_parameters,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_disk_parameters_get_utf8_name function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_disk_parameters_get_utf8_name(
+     void )
+{
+	uint8_t utf8_name[ 32 ];
+
+	libcerror_error_t *error                   = NULL;
+	libphdi_disk_parameters_t *disk_parameters = NULL;
+	int result                                 = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_disk_parameters_initialize(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test when name is not set
+	 */
+	result = libphdi_disk_parameters_get_utf8_name(
+	          disk_parameters,
+	          utf8_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_disk_parameters_get_utf8_name(
+	          disk_parameters,
+	          utf8_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_disk_parameters_get_utf8_name(
+	          NULL,
+	          utf8_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_get_utf8_name(
+	          disk_parameters,
+	          NULL,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_get_utf8_name(
+	          disk_parameters,
+	          utf8_name,
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_disk_parameters_free(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( disk_parameters != NULL )
+	{
+		libphdi_disk_parameters_free(
+		 &disk_parameters,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_disk_parameters_get_utf16_name_size function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_disk_parameters_get_utf16_name_size(
+     void )
+{
+	libcerror_error_t *error                   = NULL;
+	libphdi_disk_parameters_t *disk_parameters = NULL;
+	size_t utf16_name_size                     = 0;
+	int result                                 = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_disk_parameters_initialize(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test when name is not set
+	 */
+	result = libphdi_disk_parameters_get_utf16_name_size(
+	          disk_parameters,
+	          &utf16_name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_disk_parameters_get_utf16_name_size(
+	          disk_parameters,
+	          &utf16_name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_name_size",
+	 utf16_name_size,
+	 (size_t) 5 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_disk_parameters_get_utf16_name_size(
+	          NULL,
+	          &utf16_name_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_get_utf16_name_size(
+	          disk_parameters,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_disk_parameters_free(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( disk_parameters != NULL )
+	{
+		libphdi_disk_parameters_free(
+		 &disk_parameters,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_disk_parameters_get_utf16_name function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_disk_parameters_get_utf16_name(
+     void )
+{
+	uint16_t utf16_name[ 32 ];
+
+	libcerror_error_t *error                   = NULL;
+	libphdi_disk_parameters_t *disk_parameters = NULL;
+	int result                                 = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_disk_parameters_initialize(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test when name is not set
+	 */
+	result = libphdi_disk_parameters_get_utf16_name(
+	          disk_parameters,
+	          utf16_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_disk_parameters_set_name(
+	          disk_parameters,
+	          (uint8_t *) "test",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_disk_parameters_get_utf16_name(
+	          disk_parameters,
+	          utf16_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_disk_parameters_get_utf16_name(
+	          NULL,
+	          utf16_name,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_get_utf16_name(
+	          disk_parameters,
+	          NULL,
+	          32,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_disk_parameters_get_utf16_name(
+	          disk_parameters,
+	          utf16_name,
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_disk_parameters_free(
+	          &disk_parameters,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "disk_parameters",
+	 disk_parameters );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( disk_parameters != NULL )
+	{
+		libphdi_disk_parameters_free(
+		 &disk_parameters,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
 /* The main program
@@ -297,15 +1310,36 @@ int main(
 	 "libphdi_disk_parameters_free",
 	 phdi_test_disk_parameters_free );
 
+	PHDI_TEST_RUN(
+	 "libphdi_disk_parameters_get_media_size",
+	 phdi_test_disk_parameters_get_media_size );
+
+	PHDI_TEST_RUN(
+	 "libphdi_disk_parameters_set_name",
+	 phdi_test_disk_parameters_set_name );
+
+	PHDI_TEST_RUN(
+	 "libphdi_disk_parameters_get_utf8_name_size",
+	 phdi_test_disk_parameters_get_utf8_name_size );
+
+	PHDI_TEST_RUN(
+	 "libphdi_disk_parameters_get_utf8_name",
+	 phdi_test_disk_parameters_get_utf8_name );
+
+	PHDI_TEST_RUN(
+	 "libphdi_disk_parameters_get_utf16_name_size",
+	 phdi_test_disk_parameters_get_utf16_name_size );
+
+	PHDI_TEST_RUN(
+	 "libphdi_disk_parameters_get_utf16_name",
+	 phdi_test_disk_parameters_get_utf16_name );
+
 #endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
 
 #if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
-
 on_error:
 	return( EXIT_FAILURE );
-
-#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
+#endif
 }
-

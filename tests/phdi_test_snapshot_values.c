@@ -383,6 +383,505 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libphdi_snapshot_values_set_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_snapshot_values_set_identifier(
+     void )
+{
+	libcerror_error_t *error                   = NULL;
+	libphdi_snapshot_values_t *snapshot_values = NULL;
+	int result                                 = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_snapshot_values_set_identifier(
+	          NULL,
+	          (uint8_t *) "{5fbaabe3-6958-40ff-92a7-860e329aab41}",
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_snapshot_values_initialize(
+	          &snapshot_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "snapshot_values",
+	 snapshot_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_snapshot_values_set_identifier(
+	          snapshot_values,
+	          (uint8_t *) "{5fbaabe3-6958-40ff-92a7-860e329aab41}",
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_snapshot_values_set_identifier(
+	          snapshot_values,
+	          NULL,
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_snapshot_values_set_identifier(
+	          snapshot_values,
+	          (uint8_t *) "invalid",
+	          7,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_snapshot_values_free(
+	          &snapshot_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "snapshot_values",
+	 snapshot_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( snapshot_values != NULL )
+	{
+		libphdi_snapshot_values_free(
+		 &snapshot_values,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_snapshot_values_set_parent_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_snapshot_values_set_parent_identifier(
+     void )
+{
+	libcerror_error_t *error                   = NULL;
+	libphdi_snapshot_values_t *snapshot_values = NULL;
+	int result                                 = 0;
+
+	/* Test error cases
+	 */
+	result = libphdi_snapshot_values_set_parent_identifier(
+	          NULL,
+	          (uint8_t *) "{01234567-89ab-cdef-0123-456789abcdef}",
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_snapshot_values_initialize(
+	          &snapshot_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "snapshot_values",
+	 snapshot_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_snapshot_values_set_parent_identifier(
+	          snapshot_values,
+	          (uint8_t *) "{01234567-89ab-cdef-0123-456789abcdef}",
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_snapshot_values_set_parent_identifier(
+	          snapshot_values,
+	          NULL,
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_snapshot_values_set_parent_identifier(
+	          snapshot_values,
+	          (uint8_t *) "invalid",
+	          7,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_snapshot_values_free(
+	          &snapshot_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "snapshot_values",
+	 snapshot_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( snapshot_values != NULL )
+	{
+		libphdi_snapshot_values_free(
+		 &snapshot_values,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_snapshot_values_get_parent_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_snapshot_values_get_parent_identifier(
+      libphdi_snapshot_values_t *snapshot_values )
+{
+	uint8_t parent_identifier[ 16 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_snapshot_values_get_parent_identifier(
+	          snapshot_values,
+	          parent_identifier,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_snapshot_values_set_parent_identifier(
+	          snapshot_values,
+	          (uint8_t *) "{01234567-89ab-cdef-0123-456789abcdef}",
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_snapshot_values_get_parent_identifier(
+	          snapshot_values,
+	          parent_identifier,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 0 ]",
+	 parent_identifier[ 0 ],
+	 0x01 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 1 ]",
+	 parent_identifier[ 1 ],
+	 0x23 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 2 ]",
+	 parent_identifier[ 2 ],
+	 0x45 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 3 ]",
+	 parent_identifier[ 3 ],
+	 0x67 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 4 ]",
+	 parent_identifier[ 4 ],
+	 0x89 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 5 ]",
+	 parent_identifier[ 5 ],
+	 0xab );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 6 ]",
+	 parent_identifier[ 6 ],
+	 0xcd );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 7 ]",
+	 parent_identifier[ 7 ],
+	 0xef );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 8 ]",
+	 parent_identifier[ 8 ],
+	 0x01 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 9 ]",
+	 parent_identifier[ 9 ],
+	 0x23 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 10 ]",
+	 parent_identifier[ 10 ],
+	 0x45 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 11 ]",
+	 parent_identifier[ 11 ],
+	 0x67 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 12 ]",
+	 parent_identifier[ 12 ],
+	 0x89 );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 13 ]",
+	 parent_identifier[ 13 ],
+	 0xab );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 14 ]",
+	 parent_identifier[ 14 ],
+	 0xcd );
+
+	PHDI_TEST_ASSERT_EQUAL_UINT8(
+	 "parent_identifier[ 15 ]",
+	 parent_identifier[ 15 ],
+	 0xef );
+
+	/* Test error cases
+	 */
+	result = libphdi_snapshot_values_get_parent_identifier(
+	          NULL,
+	          parent_identifier,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_snapshot_values_get_parent_identifier(
+	          snapshot_values,
+	          NULL,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_snapshot_values_get_parent_identifier(
+	          snapshot_values,
+	          parent_identifier,
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_snapshot_values_get_parent_identifier(
+	          snapshot_values,
+	          parent_identifier,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
 /* The main program
@@ -418,9 +917,13 @@ int main(
 	 "libphdi_snapshot_values_free",
 	 phdi_test_snapshot_values_free );
 
-	/* TODO add tests for libphdi_snapshot_values_set_identifier */
+	PHDI_TEST_RUN(
+	 "libphdi_snapshot_values_set_identifier",
+	 phdi_test_snapshot_values_set_identifier );
 
-	/* TODO add tests for libphdi_snapshot_values_set_parent_identifier */
+	PHDI_TEST_RUN(
+	 "libphdi_snapshot_values_set_parent_identifier",
+	 phdi_test_snapshot_values_set_parent_identifier );
 
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
 
@@ -461,6 +964,11 @@ int main(
 	PHDI_TEST_RUN_WITH_ARGS(
 	 "libphdi_snapshot_values_get_identifier",
 	 phdi_test_snapshot_values_get_identifier,
+	 snapshot_values );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_snapshot_values_get_parent_identifier",
+	 phdi_test_snapshot_values_get_parent_identifier,
 	 snapshot_values );
 
 	/* Clean up

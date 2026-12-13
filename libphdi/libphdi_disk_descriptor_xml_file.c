@@ -24,8 +24,8 @@
 #include <narrow_string.h>
 #include <types.h>
 
-#include "libphdi_disk_descriptor_xml_file.h"
 #include "libphdi_definitions.h"
+#include "libphdi_disk_descriptor_xml_file.h"
 #include "libphdi_extent_values.h"
 #include "libphdi_image_values.h"
 #include "libphdi_libbfio.h"
@@ -144,7 +144,8 @@ int libphdi_disk_descriptor_xml_file_free(
 	}
 	if( *disk_descriptor_xml_file != NULL )
 	{
-		/* The root_tag and dict_tag are referenced and freed elsewhere */
+		/* The root_tag and dict_tag are referenced and freed elsewhere
+		 */
 
 		if( libphdi_xml_tag_free(
 		     &( ( *disk_descriptor_xml_file )->root_tag ),
@@ -349,10 +350,10 @@ int libphdi_disk_descriptor_xml_file_read_data(
 			goto on_error;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Disk_Parameters",
-			  15,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Disk_Parameters",
+		          15,
+		          error );
 
 		if( result == -1 )
 		{
@@ -373,10 +374,10 @@ int libphdi_disk_descriptor_xml_file_read_data(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "StorageData",
-			  11,
-			  error );
+		          element_tag,
+		          (uint8_t *) "StorageData",
+		          11,
+		          error );
 
 		if( result == -1 )
 		{
@@ -397,10 +398,10 @@ int libphdi_disk_descriptor_xml_file_read_data(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Snapshots",
-			  9,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Snapshots",
+		          9,
+		          error );
 
 		if( result == -1 )
 		{
@@ -668,10 +669,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			return( -1 );
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Cylinders",
-			  9,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Cylinders",
+		          9,
+		          error );
 
 		if( result == -1 )
 		{
@@ -720,10 +721,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Disk_size",
-			  9,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Disk_size",
+		          9,
+		          error );
 
 		if( result == -1 )
 		{
@@ -772,10 +773,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Encryption",
-			  10,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Encryption",
+		          10,
+		          error );
 
 		if( result == -1 )
 		{
@@ -796,10 +797,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Heads",
-			  5,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Heads",
+		          5,
+		          error );
 
 		if( result == -1 )
 		{
@@ -848,10 +849,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Miscellaneous",
-			  13,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Miscellaneous",
+		          13,
+		          error );
 
 		if( result == -1 )
 		{
@@ -872,10 +873,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "UID",
-			  3,
-			  error );
+		          element_tag,
+		          (uint8_t *) "UID",
+		          3,
+		          error );
 
 		if( result == -1 )
 		{
@@ -891,14 +892,15 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 		}
 		else if( result != 0 )
 		{
-/* TODO set identifier */
+			/* TODO set identifier
+			 */
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Name",
-			  4,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Name",
+		          4,
+		          error );
 
 		if( result == -1 )
 		{
@@ -932,10 +934,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "LogicSectorSize",
-			  15,
-			  error );
+		          element_tag,
+		          (uint8_t *) "LogicSectorSize",
+		          15,
+		          error );
 
 		if( result == -1 )
 		{
@@ -983,10 +985,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Padding",
-			  7,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Padding",
+		          7,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1034,10 +1036,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "PhysicalSectorSize",
-			  18,
-			  error );
+		          element_tag,
+		          (uint8_t *) "PhysicalSectorSize",
+		          18,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1085,10 +1087,10 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 			continue;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  element_tag,
-			  (uint8_t *) "Sectors",
-			  7,
-			  error );
+		          element_tag,
+		          (uint8_t *) "Sectors",
+		          7,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1125,15 +1127,18 @@ int libphdi_disk_descriptor_xml_file_get_disk_parameters(
 
 			continue;
 		}
-/* TODO print unsupported tags */
+		/* TODO print unsupported tags
+		 */
 	}
 	if( encryption_tag != NULL )
 	{
-/* TODO check Encryption */
+		/* TODO check Encryption
+		 */
 	}
 	if( miscellaneous_tag != NULL )
 	{
-/* TODO check Miscellaneous */
+		/* TODO check Miscellaneous
+		 */
 	}
 	return( 1 );
 }
@@ -1275,10 +1280,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 			goto on_error;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  storage_tag,
-			  (uint8_t *) "Storage",
-			  7,
-			  error );
+		          storage_tag,
+		          (uint8_t *) "Storage",
+		          7,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1357,10 +1362,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 				goto on_error;
 			}
 			result = libphdi_xml_tag_compare_name(
-				  element_tag,
-				  (uint8_t *) "Blocksize",
-				  9,
-				  error );
+			          element_tag,
+			          (uint8_t *) "Blocksize",
+			          9,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1409,10 +1414,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 				continue;
 			}
 			result = libphdi_xml_tag_compare_name(
-				  element_tag,
-				  (uint8_t *) "End",
-				  3,
-				  error );
+			          element_tag,
+			          (uint8_t *) "End",
+			          3,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1463,10 +1468,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 				continue;
 			}
 			result = libphdi_xml_tag_compare_name(
-				  element_tag,
-				  (uint8_t *) "Image",
-				  5,
-				  error );
+			          element_tag,
+			          (uint8_t *) "Image",
+			          5,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1535,10 +1540,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 						goto on_error;
 					}
 					result = libphdi_xml_tag_compare_name(
-						  image_element_tag,
-						  (uint8_t *) "GUID",
-						  4,
-						  error );
+					          image_element_tag,
+					          (uint8_t *) "GUID",
+					          4,
+					          error );
 
 					if( result == -1 )
 					{
@@ -1574,10 +1579,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 						continue;
 					}
 					result = libphdi_xml_tag_compare_name(
-						  image_element_tag,
-						  (uint8_t *) "File",
-						  4,
-						  error );
+					          image_element_tag,
+					          (uint8_t *) "File",
+					          4,
+					          error );
 
 					if( result == -1 )
 					{
@@ -1613,10 +1618,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 						continue;
 					}
 					result = libphdi_xml_tag_compare_name(
-						  image_element_tag,
-						  (uint8_t *) "Type",
-						  4,
-						  error );
+					          image_element_tag,
+					          (uint8_t *) "Type",
+					          4,
+					          error );
 
 					if( result == -1 )
 					{
@@ -1642,7 +1647,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 							 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 							 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
 							 "%s: invalid type tag of element: %d of image tag: %d of storage tag: %d - missing value.",
-							 function );
+							 function,
+							 image_element_index,
+							 element_index,
+							 storage_element_index );
 
 							goto on_error;
 						}
@@ -1679,7 +1687,8 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 						}
 						continue;
 					}
-/* TODO print unsupported tags */
+					/* TODO print unsupported tags
+					 */
 				}
 				if( libcdata_array_append_entry(
 				     extent_values->image_values_array,
@@ -1701,10 +1710,10 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 				continue;
 			}
 			result = libphdi_xml_tag_compare_name(
-				  element_tag,
-				  (uint8_t *) "Start",
-				  5,
-				  error );
+			          element_tag,
+			          (uint8_t *) "Start",
+			          5,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1752,7 +1761,8 @@ int libphdi_disk_descriptor_xml_file_get_storage_data(
 				}
 				start_offset = (off64_t) value_64bit * 512;
 			}
-/* TODO print unsupported tags */
+			/* TODO print unsupported tags
+			 */
 		}
 		if( libphdi_extent_values_set_range(
 		     extent_values,
@@ -1888,10 +1898,10 @@ int libphdi_disk_descriptor_xml_file_get_snapshots(
 			goto on_error;
 		}
 		result = libphdi_xml_tag_compare_name(
-			  snapshot_tag,
-			  (uint8_t *) "Shot",
-			  4,
-			  error );
+		          snapshot_tag,
+		          (uint8_t *) "Shot",
+		          4,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1967,10 +1977,10 @@ int libphdi_disk_descriptor_xml_file_get_snapshots(
 				goto on_error;
 			}
 			result = libphdi_xml_tag_compare_name(
-				  element_tag,
-				  (uint8_t *) "GUID",
-				  4,
-				  error );
+			          element_tag,
+			          (uint8_t *) "GUID",
+			          4,
+			          error );
 
 			if( result == -1 )
 			{
@@ -2005,10 +2015,10 @@ int libphdi_disk_descriptor_xml_file_get_snapshots(
 				continue;
 			}
 			result = libphdi_xml_tag_compare_name(
-				  element_tag,
-				  (uint8_t *) "ParentGUID",
-				  10,
-				  error );
+			          element_tag,
+			          (uint8_t *) "ParentGUID",
+			          10,
+			          error );
 
 			if( result == -1 )
 			{
@@ -2042,7 +2052,8 @@ int libphdi_disk_descriptor_xml_file_get_snapshots(
 				}
 				continue;
 			}
-/* TODO print unsupported tags */
+			/* TODO print unsupported tags
+			 */
 		}
 		if( libcdata_array_append_entry(
 		     snapshot_values_array,

@@ -642,6 +642,579 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libphdi_image_values_set_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_image_values_set_identifier(
+     void )
+{
+	libcerror_error_t *error             = NULL;
+	libphdi_image_values_t *image_values = NULL;
+	int result                           = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_image_values_initialize(
+	          &image_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "image_values",
+	 image_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_image_values_set_identifier(
+	          image_values,
+	          (uint8_t *) "{5fbaabe3-6958-40ff-92a7-860e329aab41}",
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_image_values_set_identifier(
+	          NULL,
+	          (uint8_t *) "{5fbaabe3-6958-40ff-92a7-860e329aab41}",
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_set_identifier(
+	          image_values,
+	          NULL,
+	          38,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_image_values_free(
+	          &image_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "image_values",
+	 image_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( image_values != NULL )
+	{
+		libphdi_image_values_free(
+		 &image_values,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_image_values_set_filename function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_image_values_set_filename(
+     void )
+{
+	libcerror_error_t *error             = NULL;
+	libphdi_image_values_t *image_values = NULL;
+	int result                           = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_image_values_initialize(
+	          &image_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "image_values",
+	 image_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases before filename is set
+	 */
+	result = libphdi_image_values_set_filename(
+	          NULL,
+	          (uint8_t *) "test.hdd",
+	          8,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_set_filename(
+	          image_values,
+	          NULL,
+	          8,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_set_filename(
+	          image_values,
+	          (uint8_t *) "test.hdd",
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_set_filename(
+	          image_values,
+	          (uint8_t *) "test.hdd",
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	/* Test libphdi_image_values_set_filename with malloc failing
+	 */
+	phdi_test_malloc_attempts_before_fail = 0;
+
+	result = libphdi_image_values_set_filename(
+	          image_values,
+	          (uint8_t *) "test.hdd",
+	          8,
+	          &error );
+
+	if( phdi_test_malloc_attempts_before_fail != -1 )
+	{
+		phdi_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		PHDI_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Test libphdi_image_values_set_filename with memcpy failing
+	 */
+	phdi_test_memcpy_attempts_before_fail = 0;
+
+	result = libphdi_image_values_set_filename(
+	          image_values,
+	          (uint8_t *) "test.hdd",
+	          8,
+	          &error );
+
+	if( phdi_test_memcpy_attempts_before_fail != -1 )
+	{
+		phdi_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		PHDI_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	/* Test regular cases
+	 */
+	result = libphdi_image_values_set_filename(
+	          image_values,
+	          (uint8_t *) "test.hdd",
+	          8,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test setting filename when already set
+	 */
+	result = libphdi_image_values_set_filename(
+	          image_values,
+	          (uint8_t *) "test2.hdd",
+	          9,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libphdi_image_values_free(
+	          &image_values,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "image_values",
+	 image_values );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( image_values != NULL )
+	{
+		libphdi_image_values_free(
+		 &image_values,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_image_values_get_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_image_values_get_identifier(
+     libphdi_image_values_t *image_values )
+{
+	uint8_t guid_data[ 16 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_image_values_get_identifier(
+	          image_values,
+	          guid_data,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_image_values_get_identifier(
+	          NULL,
+	          guid_data,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_get_identifier(
+	          image_values,
+	          NULL,
+	          16,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_get_identifier(
+	          image_values,
+	          guid_data,
+	          0,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_get_identifier(
+	          image_values,
+	          guid_data,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	/* Test libphdi_image_values_get_identifier with memcpy failing
+	 */
+	phdi_test_memcpy_attempts_before_fail = 0;
+
+	result = libphdi_image_values_get_identifier(
+	          image_values,
+	          guid_data,
+	          16,
+	          &error );
+
+	if( phdi_test_memcpy_attempts_before_fail != -1 )
+	{
+		phdi_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		PHDI_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_image_values_get_type function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_image_values_get_type(
+     libphdi_image_values_t *image_values )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+	int type                 = 0;
+
+	/* Test regular cases
+	 */
+	result = libphdi_image_values_get_type(
+	          image_values,
+	          &type,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_image_values_get_type(
+	          NULL,
+	          &type,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_image_values_get_type(
+	          image_values,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
 
 #endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
@@ -678,7 +1251,13 @@ int main(
 	 "libphdi_image_values_free",
 	 phdi_test_image_values_free );
 
-	/* TODO add tests for libphdi_image_values_set_filename */
+	PHDI_TEST_RUN(
+	 "libphdi_image_values_set_identifier",
+	 phdi_test_image_values_set_identifier );
+
+	PHDI_TEST_RUN(
+	 "libphdi_image_values_set_filename",
+	 phdi_test_image_values_set_filename );
 
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
 
@@ -715,6 +1294,16 @@ int main(
 	PHDI_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_image_values_get_identifier",
+	 phdi_test_image_values_get_identifier,
+	 image_values );
+
+	PHDI_TEST_RUN_WITH_ARGS(
+	 "libphdi_image_values_get_type",
+	 phdi_test_image_values_get_type,
+	 image_values );
 
 	PHDI_TEST_RUN_WITH_ARGS(
 	 "libphdi_image_values_get_utf8_filename_size",

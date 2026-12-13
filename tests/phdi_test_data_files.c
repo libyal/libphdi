@@ -1174,7 +1174,7 @@ int phdi_test_data_files_get_extent_data_file_path(
 	 "error",
 	 error );
 
-#if defined( WINAPI )
+#if defined( WINAPI ) || defined( __MINGW32__ )
 	expected_path = "test\\filename.hdd";
 #else
 	expected_path = "test/filename.hdd";
@@ -1522,7 +1522,7 @@ int phdi_test_data_files_get_extent_data_file_path_wide(
 	 "error",
 	 error );
 
-#if defined( WINAPI )
+#if defined( WINAPI ) || defined( __MINGW32__ )
 	expected_path = L"test\\filename.hdd";
 #else
 	expected_path = L"test/filename.hdd";
@@ -1720,6 +1720,696 @@ on_error:
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
+/* Tests the libphdi_data_files_set_path function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_data_files_set_path(
+     void )
+{
+	libcerror_error_t *error         = NULL;
+	libphdi_data_files_t *data_files = NULL;
+	int result                       = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_data_files_initialize(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "data_files",
+	 data_files );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libphdi_data_files_set_path(
+	          data_files,
+	          "test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test replacing existing path
+	 */
+	result = libphdi_data_files_set_path(
+	          data_files,
+	          "test2",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_data_files_set_path(
+	          NULL,
+	          "test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_set_path(
+	          data_files,
+	          NULL,
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_set_path(
+	          data_files,
+	          "test",
+	          (size_t) SSIZE_MAX,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	PHDI_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	/* Test libphdi_data_files_set_path with malloc failing
+	 */
+	phdi_test_malloc_attempts_before_fail = 0;
+
+	result = libphdi_data_files_set_path(
+	          data_files,
+	          "test",
+	          4,
+	          &error );
+
+	if( phdi_test_malloc_attempts_before_fail != -1 )
+	{
+		phdi_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		PHDI_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	/* Clean up
+	 */
+	result = libphdi_data_files_free(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "data_files",
+	 data_files );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( data_files != NULL )
+	{
+		libphdi_data_files_free(
+		 &data_files,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_data_files_join_extent_data_file_path function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_data_files_join_extent_data_file_path(
+     void )
+{
+	libcerror_error_t *error         = NULL;
+	libphdi_data_files_t *data_files = NULL;
+	char *path                       = NULL;
+	size_t path_size                 = 0;
+	int result                       = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_data_files_initialize(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test error cases
+	 */
+	result = libphdi_data_files_join_extent_data_file_path(
+	          NULL,
+	          "filename.hdd",
+	          13,
+	          &path,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path(
+	          data_files,
+	          NULL,
+	          13,
+	          &path,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path(
+	          data_files,
+	          "filename.hdd",
+	          13,
+	          NULL,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path(
+	          data_files,
+	          "filename.hdd",
+	          13,
+	          &path,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path(
+	          data_files,
+	          "filename.hdd",
+	          0,
+	          &path,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	phdi_test_malloc_attempts_before_fail = 0;
+
+	result = libphdi_data_files_join_extent_data_file_path(
+	          data_files,
+	          "filename.hdd",
+	          13,
+	          &path,
+	          &path_size,
+	          &error );
+
+	if( phdi_test_malloc_attempts_before_fail != -1 )
+	{
+		phdi_test_malloc_attempts_before_fail = -1;
+
+		if( path != NULL )
+		{
+			memory_free(
+			 path );
+
+			path = NULL;
+		}
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	/* Clean up
+	 */
+	result = libphdi_data_files_free(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( path != NULL )
+	{
+		memory_free(
+		 path );
+	}
+	if( data_files != NULL )
+	{
+		libphdi_data_files_free(
+		 &data_files,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+/* Tests the libphdi_data_files_set_path_wide function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_data_files_set_path_wide(
+     void )
+{
+	libcerror_error_t *error         = NULL;
+	libphdi_data_files_t *data_files = NULL;
+	int result                       = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_data_files_initialize(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test regular cases
+	 */
+	result = libphdi_data_files_set_path_wide(
+	          data_files,
+	          L"test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libphdi_data_files_set_path_wide(
+	          data_files,
+	          L"test2",
+	          5,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	PHDI_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libphdi_data_files_set_path_wide(
+	          NULL,
+	          L"test",
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_set_path_wide(
+	          data_files,
+	          NULL,
+	          4,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_set_path_wide(
+	          data_files,
+	          L"test",
+	          (size_t) SSIZE_MAX,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	phdi_test_malloc_attempts_before_fail = 0;
+
+	result = libphdi_data_files_set_path_wide(
+	          data_files,
+	          L"test",
+	          4,
+	          &error );
+
+	if( phdi_test_malloc_attempts_before_fail != -1 )
+	{
+		phdi_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	/* Clean up
+	 */
+	result = libphdi_data_files_free(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( data_files != NULL )
+	{
+		libphdi_data_files_free(
+		 &data_files,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libphdi_data_files_join_extent_data_file_path_wide function
+ * Returns 1 if successful or 0 if not
+ */
+int phdi_test_data_files_join_extent_data_file_path_wide(
+     void )
+{
+	libcerror_error_t *error         = NULL;
+	libphdi_data_files_t *data_files = NULL;
+	wchar_t *path                    = NULL;
+	size_t path_size                 = 0;
+	int result                       = 0;
+
+	/* Initialize test
+	 */
+	result = libphdi_data_files_initialize(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test error cases
+	 */
+	result = libphdi_data_files_join_extent_data_file_path_wide(
+	          NULL,
+	          L"filename.hdd",
+	          13,
+	          &path,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path_wide(
+	          data_files,
+	          NULL,
+	          13,
+	          &path,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path_wide(
+	          data_files,
+	          L"filename.hdd",
+	          13,
+	          NULL,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path_wide(
+	          data_files,
+	          L"filename.hdd",
+	          13,
+	          &path,
+	          NULL,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libphdi_data_files_join_extent_data_file_path_wide(
+	          data_files,
+	          L"filename.hdd",
+	          0,
+	          &path,
+	          &path_size,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_PHDI_TEST_MEMORY )
+
+	phdi_test_malloc_attempts_before_fail = 0;
+
+	result = libphdi_data_files_join_extent_data_file_path_wide(
+	          data_files,
+	          L"filename.hdd",
+	          13,
+	          &path,
+	          &path_size,
+	          &error );
+
+	if( phdi_test_malloc_attempts_before_fail != -1 )
+	{
+		phdi_test_malloc_attempts_before_fail = -1;
+
+		if( path != NULL )
+		{
+			memory_free(
+			 path );
+
+			path = NULL;
+		}
+	}
+	else
+	{
+		PHDI_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_PHDI_TEST_MEMORY ) */
+
+	/* Clean up
+	 */
+	result = libphdi_data_files_free(
+	          &data_files,
+	          &error );
+
+	PHDI_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( path != NULL )
+	{
+		memory_free(
+		 path );
+	}
+	if( data_files != NULL )
+	{
+		libphdi_data_files_free(
+		 &data_files,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
+
 #endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
 
 /* The main program
@@ -1759,7 +2449,9 @@ int main(
 	 "libphdi_data_files_get_path",
 	 phdi_test_data_files_get_path );
 
-	/* TODO: add tests for libphdi_data_files_set_path */
+	PHDI_TEST_RUN(
+	 "libphdi_data_files_set_path",
+	 phdi_test_data_files_set_path );
 
 #if defined( HAVE_WIDE_CHARACTER_TYPE )
 
@@ -1771,7 +2463,9 @@ int main(
 	 "libphdi_data_files_get_path_wide",
 	 phdi_test_data_files_get_path_wide );
 
-	/* TODO: add tests for libphdi_data_files_set_path_wide */
+	PHDI_TEST_RUN(
+	 "libphdi_data_files_set_path_wide",
+	 phdi_test_data_files_set_path_wide );
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
@@ -1779,11 +2473,19 @@ int main(
 	 "libphdi_data_files_get_extent_data_file_path",
 	 phdi_test_data_files_get_extent_data_file_path );
 
+	PHDI_TEST_RUN(
+	 "libphdi_data_files_join_extent_data_file_path",
+	 phdi_test_data_files_join_extent_data_file_path );
+
 #if defined( HAVE_WIDE_CHARACTER_TYPE )
 
 	PHDI_TEST_RUN(
 	 "libphdi_data_files_get_extent_data_file_path_wide",
 	 phdi_test_data_files_get_extent_data_file_path_wide );
+
+	PHDI_TEST_RUN(
+	 "libphdi_data_files_join_extent_data_file_path_wide",
+	 phdi_test_data_files_join_extent_data_file_path_wide );
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
@@ -1792,10 +2494,8 @@ int main(
 	return( EXIT_SUCCESS );
 
 #if defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT )
-
 on_error:
 	return( EXIT_FAILURE );
-
-#endif /* defined( __GNUC__ ) && !defined( LIBPHDI_DLL_IMPORT ) */
+#endif
 }
 

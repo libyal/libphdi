@@ -99,7 +99,12 @@ int libphdi_extent_table_initialize(
 		 "%s: unable to clear extent table.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *extent_table );
+
+		*extent_table = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -329,9 +334,9 @@ int libphdi_extent_table_initialize_extents(
 			goto on_error;
 		}
 		result = libfcache_cache_initialize(
-			  &( extent_table->extent_files_cache ),
-			  LIBPHDI_MAXIMUM_CACHE_ENTRIES_EXTENT_FILES,
-			  error );
+		          &( extent_table->extent_files_cache ),
+		          LIBPHDI_MAXIMUM_CACHE_ENTRIES_EXTENT_FILES,
+		          error );
 
 		if( result != 1 )
 		{

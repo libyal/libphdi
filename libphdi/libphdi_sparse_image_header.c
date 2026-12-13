@@ -155,7 +155,7 @@ int libphdi_sparse_image_header_read_data(
 	uint32_t format_version = 0;
 
 #if defined( HAVE_DEBUG_OUTPUT )
-	uint32_t value_32bit   = 0;
+	uint32_t value_32bit    = 0;
 #endif
 
 	if( sparse_image_header == NULL )
@@ -204,7 +204,8 @@ int libphdi_sparse_image_header_read_data(
 		 0 );
 	}
 #endif
-/* TODO add support for "WithouFreSpacExt" */
+	/* TODO add support for "WithouFreSpacExt"
+	 */
 
 	if( memory_compare(
 	     ( (phdi_sparse_image_header_t *) data )->signature,

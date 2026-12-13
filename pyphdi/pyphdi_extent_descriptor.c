@@ -39,7 +39,8 @@
 
 PyMethodDef pyphdi_extent_descriptor_object_methods[] = {
 
-	/* Functions to access the extent descriptor values */
+	/* Functions to access the extent descriptor values
+	 */
 
 	{ "get_type",
 	  (PyCFunction) pyphdi_extent_descriptor_get_type,
@@ -69,7 +70,8 @@ PyMethodDef pyphdi_extent_descriptor_object_methods[] = {
 	  "\n"
 	  "Retrieves the filename." },
 
-	/* Functions to access the image descriptors */
+	/* Functions to access the image descriptors
+	 */
 
 	{ "get_number_of_images",
 	  (PyCFunction) pyphdi_extent_descriptor_get_number_of_images,
@@ -699,10 +701,10 @@ PyObject *pyphdi_extent_descriptor_get_filename(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libphdi_image_descriptor_get_utf8_filename(
-		  image_descriptor,
-		  filename,
-		  filename_size,
-		  &error );
+	          image_descriptor,
+	          filename,
+	          filename_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -745,9 +747,9 @@ PyObject *pyphdi_extent_descriptor_get_filename(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) filename,
-			 (Py_ssize_t) filename_size - 1,
-			 NULL );
+	                 (char *) filename,
+	                 (Py_ssize_t) filename_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 filename );

@@ -59,7 +59,8 @@ struct libphdi_disk_parameters
 	 */
 	size_t name_size;
 
-/* TODO add identifier */
+	/* TODO add identifier
+	 */
 };
 
 int libphdi_disk_parameters_initialize(

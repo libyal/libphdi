@@ -26,8 +26,8 @@
 #include <types.h>
 #include <wide_string.h>
 
-#include "libphdi_definitions.h"
 #include "libphdi_data_files.h"
+#include "libphdi_definitions.h"
 #include "libphdi_image_values.h"
 #include "libphdi_io_handle.h"
 #include "libphdi_libbfio.h"
@@ -99,7 +99,12 @@ int libphdi_data_files_initialize(
 		 "%s: unable to clear data files.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *data_files );
+
+		*data_files = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -394,7 +399,7 @@ int libphdi_data_files_set_path(
 		goto on_error;
 	}
 	data_files->path = system_string_allocate(
-	                                 data_files->path_size );
+	                    data_files->path_size );
 
 	if( data_files->path == NULL )
 	{
@@ -832,7 +837,7 @@ int libphdi_data_files_get_extent_data_file_path(
 		     utf8_filename_size,
 		     libclocale_codepage,
 		     &narrow_filename_size,
-		     error ) != 1)
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -886,6 +891,10 @@ int libphdi_data_files_get_extent_data_file_path(
 
 			goto on_error;
 		}
+		memory_free(
+		 utf8_filename );
+
+		utf8_filename = NULL;
 	}
 	extent_data_filename = narrow_string_search_character_reverse(
 	                        narrow_filename,
@@ -1055,7 +1064,7 @@ int libphdi_data_files_join_extent_data_file_path(
 		if( libphdi_data_files_get_path_size(
 		     data_files,
 		     &narrow_path_size,
-		     error ) != 1)
+		     error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,

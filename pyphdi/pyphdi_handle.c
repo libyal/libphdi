@@ -156,7 +156,8 @@ PyMethodDef pyphdi_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves the size of the data." },
 
-	/* Functions to access the extent descriptors */
+	/* Functions to access the extent descriptors
+	 */
 
 	{ "get_number_of_extents",
 	  (PyCFunction) pyphdi_handle_get_number_of_extents,
@@ -591,7 +592,8 @@ PyObject *pyphdi_handle_open(
 
 		Py_DecRef(
 		 utf8_string_object );
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 		if( result != 1 )
 		{
 			pyphdi_error_raise(
@@ -826,6 +828,8 @@ PyObject *pyphdi_handle_open_extent_data_files(
 	libcerror_error_t *error = NULL;
 	static char *function    = "pyphdi_handle_open_extent_data_files";
 	int result               = 0;
+
+	PYPHDI_UNREFERENCED_PARAMETER( arguments )
 
 	if( pyphdi_handle == NULL )
 	{
@@ -1518,7 +1522,7 @@ PyObject *pyphdi_handle_seek_offset(
 
 	Py_END_ALLOW_THREADS
 
- 	if( offset == -1 )
+	if( offset == -1 )
 	{
 		pyphdi_error_raise(
 		 error,

@@ -227,7 +227,8 @@ int libphdi_xml_tag_free(
 	}
 	if( *tag != NULL )
 	{
-		/* The parent_tag is referenced and freed elsewhere */
+		/* The parent_tag is referenced and freed elsewhere
+		 */
 
 		if( libcdata_array_free(
 		     &( ( *tag )->elements_array ),
@@ -440,8 +441,8 @@ int libphdi_xml_tag_append_attribute(
      libcerror_error_t **error )
 {
 	libphdi_xml_attribute_t *attribute = NULL;
-	static char *function                = "libphdi_xml_tag_append_attribute";
-	int entry_index                      = 0;
+	static char *function              = "libphdi_xml_tag_append_attribute";
+	int entry_index                    = 0;
 
 	if( tag == NULL )
 	{
