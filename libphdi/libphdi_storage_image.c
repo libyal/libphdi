@@ -301,6 +301,7 @@ int libphdi_storage_image_read_block_allocation_table(
 	uint8_t *block_allocation_table_data                  = NULL;
 	static char *function                                 = "libphdi_storage_image_read_block_allocation_table";
 	size64_t block_size                                   = 0;
+	size64_t file_size                                    = 0;
 	size_t block_allocation_table_data_size               = 0;
 	size_t data_offset                                    = 0;
 	ssize_t read_count                                    = 0;
@@ -361,8 +362,47 @@ int libphdi_storage_image_read_block_allocation_table(
 
 		return( -1 );
 	}
+	if( storage_image->sparse_image_header->number_of_sectors > ( (size64_t) INT64_MAX / 512 ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid storage image - invalid sparse image header value - number of sectors value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
 	block_allocation_table_data_size = (size_t) storage_image->sparse_image_header->number_of_allocation_table_entries * 4;
 
+	if( libbfio_pool_get_size(
+	     file_io_pool,
+	     file_io_pool_entry,
+	     &file_size,
+	     error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to retrieve file size from file IO pool entry: %d.",
+		 function,
+		 file_io_pool_entry );
+
+		return( -1 );
+	}
+	if( ( file_size < 64 )
+	 || ( (size64_t) block_allocation_table_data_size > ( file_size - 64 ) ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid block allocation table data size value exceeds file size.",
+		 function );
+
+		return( -1 );
+	}
 	block_allocation_table_data = (uint8_t *) memory_allocate(
 	                                           sizeof( uint8_t ) * block_allocation_table_data_size );
 
@@ -500,6 +540,17 @@ int libphdi_storage_image_read_block_allocation_table(
 				goto on_error;
 			}
 			new_block_descriptor = NULL;
+		}
+		if( (size64_t) logical_offset > ( (size64_t) INT64_MAX - block_size ) )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+			 "%s: invalid logical offset value out of bounds.",
+			 function );
+
+			goto on_error;
 		}
 		logical_offset += (off64_t) block_size;
 

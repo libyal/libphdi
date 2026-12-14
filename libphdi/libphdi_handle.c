@@ -2539,6 +2539,10 @@ int libphdi_internal_handle_open_read_extent_data_files(
 		     parent_snapshot_index < number_of_snapshots;
 		     parent_snapshot_index++ )
 		{
+			if( parent_snapshot_index == snapshot_index )
+			{
+				continue;
+			}
 			if( libcdata_array_get_entry_by_index(
 			     internal_handle->snapshot_values_array,
 			     parent_snapshot_index,
@@ -2737,6 +2741,18 @@ ssize_t libphdi_internal_handle_read_block_from_file_io_pool(
 	int extent_number                            = 0;
 	int result                                   = 0;
 
+	if( ( level < 0 )
+	 || ( level > LIBPHDI_MAXIMUM_RECURSION_DEPTH ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid recursion depth value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
 	if( snapshot_values == NULL )
 	{
 		libcerror_error_set(
@@ -2883,7 +2899,7 @@ ssize_t libphdi_internal_handle_read_block_from_file_io_pool(
 		              block_descriptor->file_offset + block_offset,
 		              error );
 
-		if( read_count == -1 )
+		if( read_count != (ssize_t) read_size )
 		{
 			libcerror_error_set(
 			 error,
@@ -3107,6 +3123,10 @@ ssize_t libphdi_internal_handle_read_buffer_from_file_io_pool(
 				 function );
 
 				return( -1 );
+			}
+			if( read_count == 0 )
+			{
+				break;
 			}
 			buffer_offset += read_count;
 

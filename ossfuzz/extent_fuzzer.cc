@@ -36,44 +36,88 @@ extern "C" {
  */
 LIBPHDI_EXTERN \
 int libphdi_handle_open_file_io_handle(
-      libphdi_handle_t *handle,
-      libbfio_handle_t *file_io_handle,
-      int access_flags,
-      libphdi_error_t **error );
-
-/* Opens the extent data files using a Basic File IO (bfio) pool
- * This function assumes the extent data files are in same order as defined by the descriptor file
- * Returns 1 if successful or -1 on error
- */
-LIBPHDI_EXTERN \
-int libphdi_handle_open_extent_data_files_file_io_pool(
-      libphdi_handle_t *handle,
-      libbfio_pool_t *file_io_pool,
-      libphdi_error_t **error );
+     libphdi_handle_t *handle,
+     libbfio_handle_t *file_io_handle,
+     int access_flags,
+     libphdi_error_t **error );
 
 #endif /* !defined( LIBPHDI_HAVE_BFIO ) */
 
-int LLVMFuzzerTestOneInput(
-      const uint8_t *data,
-      size_t size )
+/* Determines the XML descriptor prefix size in a combined fuzz input
+ * Returns the XML size (or size if no trailing extent data is present)
+ */
+static size_t extent_fuzzer_find_xml_size(
+               const uint8_t *data,
+               size_t size )
 {
-	uint8_t utf8_string[ 64 ];
-	uint16_t utf16_string[ 64 ];
+	static const uint8_t closing_tag[ 23 ] = {
+		'<', '/', 'P', 'a', 'r', 'a', 'l', 'l', 'e', 'l', 's', '_',
+		'd', 'i', 's', 'k', '_', 'i', 'm', 'a', 'g', 'e', '>' };
+
+	size_t data_offset = 0;
+	size_t tag_offset  = 0;
+
+	if( size < 23 )
+	{
+		return( size );
+	}
+	for( data_offset = 0;
+	     data_offset <= ( size - 23 );
+	     data_offset++ )
+	{
+		for( tag_offset = 0;
+		     tag_offset < 23;
+		     tag_offset++ )
+		{
+			if( data[ data_offset + tag_offset ] != closing_tag[ tag_offset ] )
+			{
+				break;
+			}
+		}
+		if( tag_offset == 23 )
+		{
+			data_offset += 23;
+
+			if( ( data_offset < size )
+			 && ( data[ data_offset ] == '\r' ) )
+			{
+				data_offset++;
+			}
+			if( ( data_offset < size )
+			 && ( data[ data_offset ] == '\n' ) )
+			{
+				data_offset++;
+			}
+			return( data_offset );
+		}
+	}
+	return( size );
+}
+
+int LLVMFuzzerTestOneInput(
+     const uint8_t *data,
+     size_t size )
+{
+	uint8_t utf8_string[ 128 ];
+	uint16_t utf16_string[ 128 ];
 
 	libbfio_handle_t *file_io_handle               = NULL;
-	libbfio_pool_t *file_io_pool                   = NULL;
-	libphdi_handle_t *handle                       = NULL;
 	libphdi_extent_descriptor_t *extent_descriptor = NULL;
+	libphdi_handle_t *handle                       = NULL;
 	libphdi_image_descriptor_t *image_descriptor   = NULL;
 	off64_t extent_offset                          = 0;
 	size64_t extent_size                           = 0;
 	size_t string_size                             = 0;
-	int entry_index                                = 0;
+	size_t xml_size                                = 0;
 	int extent_index                               = 0;
 	int image_index                                = 0;
 	int image_type                                 = 0;
 	int number_of_extents                          = 0;
 	int number_of_images                           = 0;
+
+	xml_size = extent_fuzzer_find_xml_size(
+	            data,
+	            size );
 
 	if( libbfio_memory_range_initialize(
 	     &file_io_handle,
@@ -84,15 +128,7 @@ int LLVMFuzzerTestOneInput(
 	if( libbfio_memory_range_set(
 	     file_io_handle,
 	     (uint8_t *) data,
-	     size,
-	     NULL ) != 1 )
-	{
-		goto on_error_libbfio;
-	}
-	if( libbfio_pool_initialize(
-	     &file_io_pool,
-	     0,
-	     0,
+	     xml_size,
 	     NULL ) != 1 )
 	{
 		goto on_error_libbfio;
@@ -111,28 +147,6 @@ int LLVMFuzzerTestOneInput(
 	{
 		goto on_error_libphdi;
 	}
-	if( libbfio_pool_append_handle(
-	     file_io_pool,
-	     &entry_index,
-	     file_io_handle,
-	     LIBBFIO_OPEN_READ,
-	     NULL ) != 1 )
-	{
-		goto on_error_libphdi;
-	}
-	/* The file IO pool takes over management of the file IO handle
-	 */
-	file_io_handle = NULL;
-
-	/* Note that the extent data files can only be opened if the number
-	 * of file IO handles in the pool matches the number of images
-	 * defined in the descriptor file.
-	 */
-	libphdi_handle_open_extent_data_files_file_io_pool(
-	 handle,
-	 file_io_pool,
-	 NULL );
-
 	if( libphdi_handle_get_number_of_extents(
 	     handle,
 	     &number_of_extents,
@@ -179,44 +193,33 @@ int LLVMFuzzerTestOneInput(
 			{
 				goto on_error_extent_descriptor;
 			}
-			if( libphdi_image_descriptor_get_type(
-			     image_descriptor,
-			     &image_type,
-			     NULL ) != 1 )
-			{
-				goto on_error_image_descriptor;
-			}
+			libphdi_image_descriptor_get_type(
+			 image_descriptor,
+			 &image_type,
+			 NULL );
+
 			if( libphdi_image_descriptor_get_utf8_filename_size(
 			     image_descriptor,
 			     &string_size,
-			     NULL ) == -1 )
+			     NULL ) == 1 )
 			{
-				goto on_error_image_descriptor;
-			}
-			if( libphdi_image_descriptor_get_utf8_filename(
-			     image_descriptor,
-			     utf8_string,
-			     64,
-			     NULL ) == -1 )
-			{
-				goto on_error_image_descriptor;
+				libphdi_image_descriptor_get_utf8_filename(
+				 image_descriptor,
+				 utf8_string,
+				 128,
+				 NULL );
 			}
 			if( libphdi_image_descriptor_get_utf16_filename_size(
 			     image_descriptor,
 			     &string_size,
-			     NULL ) == -1 )
+			     NULL ) == 1 )
 			{
-				goto on_error_image_descriptor;
+				libphdi_image_descriptor_get_utf16_filename(
+				 image_descriptor,
+				 utf16_string,
+				 128,
+				 NULL );
 			}
-			if( libphdi_image_descriptor_get_utf16_filename(
-			     image_descriptor,
-			     utf16_string,
-			     64,
-			     NULL ) == -1 )
-			{
-				goto on_error_image_descriptor;
-			}
-on_error_image_descriptor:
 			libphdi_image_descriptor_free(
 			 &image_descriptor,
 			 NULL );
@@ -236,16 +239,6 @@ on_error_libphdi:
 	 NULL );
 
 on_error_libbfio:
-	/* Note that on error the handle still has a reference to file_io_pool
-	 * that will be closed. Therefore the file IO pool and handle need to
-	 * be freed after closing or freeing the handle.
-	 */
-	if( file_io_pool != NULL )
-	{
-		libbfio_pool_free(
-		 &file_io_pool,
-		 NULL );
-	}
 	if( file_io_handle != NULL )
 	{
 		libbfio_handle_free(

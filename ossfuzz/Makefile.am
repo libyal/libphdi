@@ -14,7 +14,8 @@ AM_CPPFLAGS = \
 bin_PROGRAMS = \
 	extent_fuzzer \
 	handle_fuzzer \
-	snapshot_fuzzer
+	snapshot_fuzzer \
+	storage_image_fuzzer
 
 extent_fuzzer_SOURCES = \
 	extent_fuzzer.cc \
@@ -69,6 +70,24 @@ snapshot_fuzzer_LDADD = \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCERROR_LIBADD@ \
 	@LIBINTL@
+
+storage_image_fuzzer_SOURCES = \
+	ossfuzz_libbfio.h \
+	ossfuzz_libphdi.h \
+	storage_image_fuzzer.cc
+
+storage_image_fuzzer_LDADD = \
+	@LIB_FUZZING_ENGINE@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libphdi/libphdi.la \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@LIBINTL@
 endif
 
 DISTCLEANFILES = \
@@ -82,3 +101,5 @@ splint-local:
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(handle_fuzzer_SOURCES)
 	@echo "Running splint on snapshot_fuzzer ..."
 	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(snapshot_fuzzer_SOURCES)
+	@echo "Running splint on storage_image_fuzzer ..."
+	-splint -preproc -redef $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(storage_image_fuzzer_SOURCES)
